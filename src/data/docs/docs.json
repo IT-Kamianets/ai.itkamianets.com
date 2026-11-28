@@ -69,10 +69,10 @@
 						"items": [
 							"**Schemas** (1): `ai-api-schema`, the HTTP API and streaming events as JSON Schema, for apps written in any stack.",
 							"**Core** (1): `ai-core`, the agent engine. It has no domain logic.",
-							"**Providers** (1): `ai-ollama` for local models. Packages for hosted models can follow with the same `ai-<provider>` name.",
-							"**Integrations** (3): `ai-unity`, `ai-assetra`, `ai-firebase`. Tools for one service or program each.",
+							"**Providers** (2): `ai-ollama` for local models and `ai-anthropic` for Claude.",
+							"**Integrations** (4): `ai-workspace`, `ai-unity`, `ai-assetra`, `ai-firebase`. Tools for one service or program each.",
 							"**Constructors** (2): the CLI Agent starter repository, `ai-constructor-cli`, and the Agent App starter repository, `ai-constructor-app`.",
-							"**Agents** (1): openUnity, the first agent built on the framework."
+							"**Agents** (2): wawCode, the coding agent of Web Art Work, and openUnity, an agent for the Unity Editor."
 						]
 					}
 				]
@@ -82,7 +82,7 @@
 				"blocks": [
 					{
 						"type": "p",
-						"text": "The framework is being designed. Every package on this site is **planned**: the pages describe what each one will do, and names and APIs may still change. The first to be written are `ai-core`, `ai-ollama` and the openUnity command, `open-unity-cli`."
+						"text": "The packages are being written: each one has working code, tests and CI on GitHub, and its page says what works today. Nothing is published to npm yet, so install packages from GitHub. Names and APIs may still change before the first release."
 					}
 				]
 			},
@@ -142,7 +142,10 @@
 					},
 					{
 						"type": "install",
-						"packages": ["ai-unity", "ai-assetra"]
+						"packages": [
+							"ai-unity",
+							"ai-assetra"
+						]
 					}
 				]
 			},
@@ -205,7 +208,10 @@
 					},
 					{
 						"type": "install",
-						"packages": ["ai-core", "ai-ollama"]
+						"packages": [
+							"ai-core",
+							"ai-ollama"
+						]
 					}
 				]
 			},

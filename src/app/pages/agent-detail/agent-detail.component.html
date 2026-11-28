@@ -44,7 +44,7 @@
 							@if (planned) {
 								{{ part.name }}
 							} @else {
-								<a [href]="repoUrl(part.name)" rel="noopener" target="_blank">{{
+								<a [href]="part.url ?? repoUrl(part.name)" rel="noopener" target="_blank">{{
 									part.name
 								}}</a>
 							}

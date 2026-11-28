@@ -80,7 +80,8 @@ export interface CatalogAgent {
 	/** Framework packages the agent uses. */
 	packages: string[];
 	/** The agent's own packages, named `<agent>-<part>`; they live outside the framework catalog. */
-	parts: { name: string; text: string }[];
+	/** The agent's own packages; `url` when the repository is not in the IT-Kamianets organization. */
+	parts: { name: string; text: string; url?: string }[];
 	/** Applications built on the agent's HTTP API, usually by other developers. */
 	applications: { name: string; text: string; url: string; constructorSlug: string }[];
 	features: string[];

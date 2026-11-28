@@ -6,7 +6,7 @@ Every package of the IT Kamianets AI Framework (also called AI ITKP): what it do
 - Source: https://github.com/IT-Kamianets
 - This file: https://ai.itkamianets.com/packages.md (generated from the website catalog on every build)
 
-6 packages: 1 schemas, 1 core, 1 providers, 3 integrations. 2 constructors, 1 agent.
+8 packages: 1 schemas, 1 core, 2 providers, 4 integrations. 2 constructors, 2 agents.
 
 **Status: the framework is being designed.** Packages marked planned are not on npm yet; their names and APIs may still change.
 
@@ -58,6 +58,7 @@ Model providers, one package per source of models, all behind the ai-core provid
 | Package | What it does | Depends on |
 |---|---|---|
 | [`ai-ollama`](#ai-ollama) | Local models through Ollama: detect, install, configure, recommend, download, update, remove and run models. | `ai-core` |
+| [`ai-anthropic`](#ai-anthropic) | Claude models through the Anthropic API: streaming chat with tool calls, prompt caching and refusal fallbacks. | `ai-core` |
 
 ### Integrations
 
@@ -68,6 +69,7 @@ Tools for one service or program each, which ai-core runs with permission checks
 | [`ai-unity`](#ai-unity) | Unity Editor tools: inspect scenes, create, move, rotate, scale and delete objects, and set materials. | `ai-core` |
 | [`ai-assetra`](#ai-assetra) | Assetra tools: search, download, upload and manage 3D models in the shared library. | `ai-core` |
 | [`ai-firebase`](#ai-firebase) | Firebase tools: Authentication, Firestore, Realtime Database and Cloud Storage for an agent. | `ai-core` |
+| [`ai-workspace`](#ai-workspace) | Workspace tools: list, read, search, write and edit files, and run commands, inside one folder. | `ai-core` |
 
 ## Constructors
 
@@ -80,10 +82,10 @@ For agents people run as a command in the terminal. The same agent can also serv
 | | |
 |---|---|
 | Kind | A command in the terminal |
-| Status | planned |
-| Built with it | openUnity |
+| Status | in progress |
+| Built with it | openUnity, wawCode |
 | Starts with | [`ai-core`](#ai-core), [`ai-ollama`](#ai-ollama) |
-| Adds when needed | [`ai-unity`](#ai-unity), [`ai-assetra`](#ai-assetra), [`ai-firebase`](#ai-firebase) |
+| Adds when needed | [`ai-anthropic`](#ai-anthropic), [`ai-workspace`](#ai-workspace), [`ai-unity`](#ai-unity), [`ai-assetra`](#ai-assetra), [`ai-firebase`](#ai-firebase) |
 | Your packages | `<agent>-cli` |
 | Starter repository | https://github.com/IT-Kamianets/ai-constructor-cli |
 | Page | https://ai.itkamianets.com/constructors/cli |
@@ -95,7 +97,7 @@ For apps that drive an agent over its HTTP API. One Angular project ships to the
 | | |
 |---|---|
 | Kind | A web, phone and desktop app for an agent |
-| Status | planned |
+| Status | in progress |
 | Built with it | openUnity app |
 | Starts with | [`ai-api-schema`](#ai-api-schema) |
 | Adds when needed | - |
@@ -120,6 +122,19 @@ Builds and edits Unity scenes from plain language. It runs on the user's compute
 | Applications | openUnity app (https://open-unity.itkamianets.com) |
 | Page | https://ai.itkamianets.com/agents/open-unity |
 
+### wawCode
+
+Works in the developer's checkout from the terminal and knows the Web Art Work and IT Kamianets frameworks: the Angular ngx packages and templates, the WAW backend, the Unity 3D engine, the AI framework and the chain framework. It reads each repository's guide before it edits and asks before it changes a file or runs a command.
+
+| | |
+|---|---|
+| Status | in progress |
+| Constructor | CLI Agent |
+| Framework packages | [`ai-core`](#ai-core), [`ai-anthropic`](#ai-anthropic), [`ai-ollama`](#ai-ollama), [`ai-workspace`](#ai-workspace) |
+| Own packages | `waw-code-cli` |
+| Applications | - |
+| Page | https://ai.itkamianets.com/agents/waw-code |
+
 ## Schemas
 
 JSON Schema with no runtime: contracts that leave the Node.js process, for apps in any stack.
@@ -131,7 +146,7 @@ The contract between an agent and its apps: HTTP endpoints, streaming events, se
 | | |
 |---|---|
 | npm | `@itkamianets/ai-api-schema` |
-| Status | planned |
+| Status | in progress |
 | Depends on | nothing |
 | Used by | [`ai-core`](#ai-core) |
 | Repository | https://github.com/IT-Kamianets/ai-api-schema |
@@ -141,14 +156,12 @@ The contract between an agent and its apps: HTTP endpoints, streaming events, se
 
 **Usage.** Import the types in a TypeScript app, or validate requests and events against the JSON Schema files with any validator. Every response carries the schema version, so an app can tell when the agent is newer than it knows.
 
-**Will include:**
+**Includes:**
 
-- Endpoints: start a session, send a message, approve or deny a tool call, list and resume sessions.
-- Streaming events: text, tool call, tool result, approval request, error and done.
-- Versioned: a new major version for every breaking change.
-- No runtime code: usable from Angular, Swift, Kotlin or anything that reads JSON.
+- Version 0.1: six schema files for agent info, sessions, messages, events, approvals and requests.
+- Generated TypeScript types and an example of every event, checked in the tests.
 
-**API (planned names):**
+**API:**
 
 | Member | What it does |
 |---|---|
@@ -190,9 +203,9 @@ The agent engine: model providers, tools, prompts, rules, skills, sessions, perm
 | | |
 |---|---|
 | npm | `@itkamianets/ai-core` |
-| Status | planned |
+| Status | in progress |
 | Depends on | [`ai-api-schema`](#ai-api-schema) |
-| Used by | [`ai-ollama`](#ai-ollama), [`ai-unity`](#ai-unity), [`ai-assetra`](#ai-assetra), [`ai-firebase`](#ai-firebase) |
+| Used by | [`ai-ollama`](#ai-ollama), [`ai-anthropic`](#ai-anthropic), [`ai-unity`](#ai-unity), [`ai-assetra`](#ai-assetra), [`ai-firebase`](#ai-firebase), [`ai-workspace`](#ai-workspace) |
 | Repository | https://github.com/IT-Kamianets/ai-core |
 | Page | https://ai.itkamianets.com/packages/ai-core |
 
@@ -200,19 +213,13 @@ The agent engine: model providers, tools, prompts, rules, skills, sessions, perm
 
 **Usage.** Create an agent with createAgent and give it a provider, the tool packages it needs, and its prompts, rules and skills. Run it in the terminal with agent.chat(), or start the HTTP server with agent.serve() so apps can connect. Sessions keep the conversation and can be resumed later.
 
-**Will include:**
+**Includes:**
 
-- Agent loop: call the model, run the tools it asks for, return the results, until the task is done or the agent needs the user.
-- Provider interface: one contract for local and hosted models, implemented by ai-<provider> packages.
-- Tools: typed definitions with a JSON Schema input, run on the agent host after a permission check.
-- MCP client: connects to MCP servers, such as the one in the Unity Editor, and uses their tools like its own.
-- Prompts, rules and skills as plain files: generic ones ship with ai-core, domain ones with the agent.
-- Sessions: saved conversations that can be listed, resumed and exported.
-- System detection: OS, CPU, GPU, RAM and free disk, so a provider can recommend a model that fits.
-- HTTP API on the built-in Node.js http module, with streaming events for apps on other devices.
-- Permissions: every tool declares what it touches, and the user approves privileged actions.
+- Agent loop, providers, tools with permission checks, prompts, rules and skills.
+- Terminal chat, one-shot runs and sessions on disk.
+- System detection, MCP client and the HTTP API with streaming, on this computer only by default.
 
-**API (planned names):**
+**API:**
 
 | Member | What it does |
 |---|---|
@@ -265,7 +272,7 @@ Local models through Ollama: detect, install, configure, recommend, download, up
 | | |
 |---|---|
 | npm | `@itkamianets/ai-ollama` |
-| Status | planned |
+| Status | in progress |
 | Depends on | [`ai-core`](#ai-core) |
 | Used by | nothing in the framework |
 | Repository | https://github.com/IT-Kamianets/ai-ollama |
@@ -275,15 +282,12 @@ Local models through Ollama: detect, install, configure, recommend, download, up
 
 **Usage.** Pass ollama() as the agent's provider. With the model set to 'auto' it picks a recommended model for this computer and downloads it on the first run, after asking. The setup helpers (detect, install, pull, remove) are also there for an agent's own setup command.
 
-**Will include:**
+**Includes:**
 
-- Finds a running or installed Ollama and its version.
-- Installs Ollama on Windows, macOS and Linux after the user agrees.
-- Recommends models by RAM, video memory and free disk, and by the tool support an agent needs.
-- Downloads with progress, updates and removes models.
-- Streaming chat with tool calls through the ai-core provider interface.
+- Provider for chat with tool calls, detection, model recommendations, downloads and first-run setup.
+- Tested against a fake Ollama server; not yet tried with a real install.
 
-**API (planned names):**
+**API:**
 
 | Member | What it does |
 |---|---|
@@ -318,6 +322,62 @@ Requirements:
 - ai-core
 - Ollama on the agent host; the package can install it when the user agrees
 
+### ai-anthropic
+
+Claude models through the Anthropic API: streaming chat with tool calls, prompt caching and refusal fallbacks.
+
+| | |
+|---|---|
+| npm | `@itkamianets/ai-anthropic` |
+| Status | in progress |
+| Depends on | [`ai-core`](#ai-core) |
+| Used by | nothing in the framework |
+| Repository | https://github.com/IT-Kamianets/ai-anthropic |
+| Page | https://ai.itkamianets.com/packages/ai-anthropic |
+
+**Purpose.** For agents that need a strong hosted model, such as a coding agent. It uses the official Anthropic SDK, runs Claude Opus 5.5 at high effort by default, streams text and tool inputs, keeps thinking blocks within a tool loop, and caches the tools and the system prompt so long sessions cost less. Switching from a local model is one line.
+
+**Usage.** Pass anthropic() as the agent's provider. Credentials come from ANTHROPIC_API_KEY or the Anthropic CLI and stay on the agent host.
+
+**Includes:**
+
+- Streaming chat with tool calls on Claude Opus 5.5, with effort, caching and refusal fallbacks.
+- Tested with the official SDK against a fake Anthropic API.
+
+**API:**
+
+| Member | What it does |
+|---|---|
+| `anthropic(options)` | The provider for createAgent: model, effort, maxTokens and fallbacks. |
+| `provider.setup(io)` | Checks the credentials and the model with a free lookup. |
+| `toAnthropicMessages(messages)` | Framework messages to Anthropic messages. |
+
+**Example:**
+
+```ts
+import { createAgent } from 'ai-core';
+import { anthropic } from 'ai-anthropic';
+
+const agent = createAgent({
+  name: 'my-agent',
+  provider: anthropic({ effort: 'high' }),
+});
+
+await agent.chat();
+```
+
+**Install:**
+
+```text
+npm install @itkamianets/ai-anthropic
+```
+
+Requirements:
+
+- Node.js 24 LTS
+- ai-core
+- An Anthropic API key or a profile from the Anthropic CLI
+
 ## Integrations
 
 Tools for one service or program each, which ai-core runs with permission checks.
@@ -329,7 +389,7 @@ Unity Editor tools: inspect scenes, create, move, rotate, scale and delete objec
 | | |
 |---|---|
 | npm | `@itkamianets/ai-unity` |
-| Status | planned |
+| Status | in progress |
 | Depends on | [`ai-core`](#ai-core) |
 | Used by | nothing in the framework |
 | Repository | https://github.com/IT-Kamianets/ai-unity |
@@ -339,15 +399,12 @@ Unity Editor tools: inspect scenes, create, move, rotate, scale and delete objec
 
 **Usage.** Add unityTools() to the agent's tools. The agent can then read the open scene and change it. Changes go through the Editor, so they can be undone there.
 
-**Will include:**
+**Includes:**
 
-- Scene inspection: hierarchy, components, transforms and tags.
-- Object tools: create, move, rotate, scale, duplicate and delete.
-- Materials: assign them and change colors and textures.
-- Every change goes through the Editor and can be undone.
-- Scenes can be read as 3d-scene-schema JSON from the 3D engine.
+- Seven tools: read the scene, create, transform and delete objects, set materials, save and undo.
+- Works through the Unity CLI and the Pipeline package; checked in a real Unity 6000.6 Editor.
 
-**API (planned names):**
+**API:**
 
 | Member | What it does |
 |---|---|
@@ -388,7 +445,7 @@ Assetra tools: search, download, upload and manage 3D models in the shared libra
 | | |
 |---|---|
 | npm | `@itkamianets/ai-assetra` |
-| Status | planned |
+| Status | in progress |
 | Depends on | [`ai-core`](#ai-core) |
 | Used by | nothing in the framework |
 | Repository | https://github.com/IT-Kamianets/ai-assetra |
@@ -398,14 +455,12 @@ Assetra tools: search, download, upload and manage 3D models in the shared libra
 
 **Usage.** Add assetraTools() to the agent's tools. Searching and downloading work at once; uploading needs the user's Assetra account.
 
-**Will include:**
+**Includes:**
 
-- Search by text, tags and size.
-- Download a model into a project folder.
-- Upload a model with its metadata.
-- Update and remove the user's own models.
+- Search, metadata and download of library models and catalog assets.
+- Upload with an administrator sign-in token from the host.
 
-**API (planned names):**
+**API:**
 
 | Member | What it does |
 |---|---|
@@ -433,7 +488,7 @@ Firebase tools: Authentication, Firestore, Realtime Database and Cloud Storage f
 | | |
 |---|---|
 | npm | `@itkamianets/ai-firebase` |
-| Status | planned |
+| Status | in progress |
 | Depends on | [`ai-core`](#ai-core) |
 | Used by | nothing in the framework |
 | Repository | https://github.com/IT-Kamianets/ai-firebase |
@@ -443,15 +498,12 @@ Firebase tools: Authentication, Firestore, Realtime Database and Cloud Storage f
 
 **Usage.** Add firebaseTools() with the project's credentials to the agent's tools. Choose which services and collections the agent may use, and whether it may write.
 
-**Will include:**
+**Includes:**
 
-- Authentication: list, create and disable users.
-- Firestore: read, write, query and delete documents.
-- Realtime Database: read, write and listen.
-- Cloud Storage: upload, download and list files.
-- Credentials stay on the agent host, and tools never return secrets to the model.
+- Firestore, Authentication, Realtime Database and Cloud Storage tools, read-only by default.
+- Allow lists for collections, paths and storage prefixes.
 
-**API (planned names):**
+**API:**
 
 | Member | What it does |
 |---|---|
@@ -471,3 +523,59 @@ Requirements:
 - Node.js 24 LTS
 - ai-core
 - A Firebase project and its credentials
+
+### ai-workspace
+
+Workspace tools: list, read, search, write and edit files, and run commands, inside one folder.
+
+| | |
+|---|---|
+| npm | `@itkamianets/ai-workspace` |
+| Status | in progress |
+| Depends on | [`ai-core`](#ai-core) |
+| Used by | nothing in the framework |
+| Repository | https://github.com/IT-Kamianets/ai-workspace |
+| Page | https://ai.itkamianets.com/packages/ai-workspace |
+
+**Purpose.** Coding agents need to read and change a project and run its checks. ai-workspace gives them these tools inside one folder: every path is checked against the folder through real paths, so links cannot lead outside, outputs are bounded, and anything that changes files or runs a command asks the user first.
+
+**Usage.** Add workspaceTools({ root }) to the agent's tools. readOnly offers only the read tools; commands: false leaves out shell.run.
+
+**Includes:**
+
+- Seven tools for files and commands, tested on Windows, including links that point outside.
+
+**API:**
+
+| Member | What it does |
+|---|---|
+| `workspaceTools(options)` | The tools for createAgent, for one folder: root, readOnly, commands, timeouts and output limits. |
+| `files.list / files.read / files.search` | List, read with line numbers, and search the workspace. They run without asking. |
+| `files.write / files.edit / files.delete` | Change files. Each asks the user first and shows what will change. |
+| `shell.run` | Runs a command in the workspace after the user agrees. |
+
+**Example:**
+
+```ts
+import { createAgent } from 'ai-core';
+import { workspaceTools } from 'ai-workspace';
+
+const root = process.cwd();
+const agent = createAgent({
+  name: 'coder',
+  provider,
+  tools: workspaceTools({ root }),
+  cwd: root,
+});
+```
+
+**Install:**
+
+```text
+npm install @itkamianets/ai-workspace
+```
+
+Requirements:
+
+- Node.js 24 LTS
+- ai-core

@@ -145,7 +145,7 @@ Every package of the IT Kamianets AI Framework (also called AI ITKP): what it do
 - Source: ${orgUrl}
 - This file: ${siteUrl}/packages.md (generated from the website catalog on every build)
 
-${packages.length} packages: ${GROUPS.map((group) => `${packages.filter((item) => item.group === group.name).length} ${group.name.toLowerCase()}`).join(', ')}. ${constructors.length} constructors, ${agents.length} agent.
+${packages.length} packages: ${GROUPS.map((group) => `${packages.filter((item) => item.group === group.name).length} ${group.name.toLowerCase()}`).join(', ')}. ${constructors.length} constructors, ${agents.length} agent${agents.length === 1 ? '' : 's'}.
 
 **Status: the framework is being designed.** Packages marked planned are not on npm yet; their names and APIs may still change.
 
