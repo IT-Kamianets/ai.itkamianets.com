@@ -92,7 +92,7 @@ For agents people run as a command in the terminal. The same agent can also serv
 
 ### Agent App
 
-For apps that drive an agent over its HTTP API. One Angular project ships to the web, to Android and iOS with Capacitor, and to Windows, macOS and Linux with Electron. The agent itself runs elsewhere, usually on the user's computer.
+For apps that drive an agent over its HTTP API. Built on the ngx-default Angular template: Google sign-in, projects saved to the account, and a chat with tool calls and approvals. It ships to the web today; Android and iOS with Capacitor and Windows, macOS and Linux with Electron come next. The agent itself runs elsewhere, usually on the user's computer.
 
 | | |
 |---|---|
