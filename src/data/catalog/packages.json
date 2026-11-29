@@ -9,8 +9,8 @@
 		"dependencies": [],
 		"version": "",
 		"license": "MIT",
-		"packageId": "@itkamianets/ai-api-schema",
-		"install": "Not on npm yet: npm install github:IT-Kamianets/ai-api-schema",
+		"packageId": "@wawjs/ai-api-schema",
+		"install": "npm install @wawjs/ai-api-schema",
 		"requirements": [
 			"None: JSON Schema files, plus TypeScript types for TypeScript apps"
 		],
@@ -70,8 +70,8 @@
 		],
 		"version": "",
 		"license": "MIT",
-		"packageId": "@itkamianets/ai-core",
-		"install": "Node.js 24. Not on npm yet: npm install github:IT-Kamianets/ai-core",
+		"packageId": "@wawjs/ai-core",
+		"install": "Node.js 24. npm install @wawjs/ai-core",
 		"requirements": [
 			"Node.js 24 LTS",
 			"A model provider package, such as ai-ollama"
@@ -148,7 +148,7 @@
 				"text": "Returns the OS, CPU, GPU, RAM and free disk of the agent host."
 			}
 		],
-		"example": "import { createAgent } from '@itkamianets/ai-core';\nimport { ollama } from '@itkamianets/ai-ollama';\nimport { unityTools } from '@itkamianets/ai-unity';\n\nconst agent = createAgent({\n  name: 'my-agent',\n  provider: ollama({ model: 'auto' }),\n  tools: [...unityTools()],\n  rules: ['./rules'],\n  skills: ['./skills'],\n});\n\nawait agent.chat();"
+		"example": "import { createAgent } from '@wawjs/ai-core';\nimport { ollama } from '@wawjs/ai-ollama';\nimport { unityTools } from '@wawjs/ai-unity';\n\nconst agent = createAgent({\n  name: 'my-agent',\n  provider: ollama({ model: 'auto' }),\n  tools: [...unityTools()],\n  rules: ['./rules'],\n  skills: ['./skills'],\n});\n\nawait agent.chat();"
 	},
 	{
 		"slug": "ai-ollama",
@@ -162,8 +162,8 @@
 		],
 		"version": "",
 		"license": "MIT",
-		"packageId": "@itkamianets/ai-ollama",
-		"install": "Not on npm yet: npm install github:IT-Kamianets/ai-ollama",
+		"packageId": "@wawjs/ai-ollama",
+		"install": "npm install @wawjs/ai-ollama",
 		"requirements": [
 			"Node.js 24 LTS",
 			"ai-core",
@@ -218,7 +218,7 @@
 				"text": "Downloads or updates a model with progress, or removes it."
 			}
 		],
-		"example": "import { detectSystem } from '@itkamianets/ai-core';\nimport { detectOllama, recommendModels, pullModel } from '@itkamianets/ai-ollama';\n\nconst status = await detectOllama();\n// Not installed: ask the user, then call installOllama().\n\nconst [model] = recommendModels(await detectSystem());\nawait pullModel(model.name, (progress) => console.log(progress.percent));"
+		"example": "import { detectSystem } from '@wawjs/ai-core';\nimport { detectOllama, recommendModels, pullModel } from '@wawjs/ai-ollama';\n\nconst status = await detectOllama();\n// Not installed: ask the user, then call installOllama().\n\nconst [model] = recommendModels(await detectSystem());\nawait pullModel(model.name, (progress) => console.log(progress.percent));"
 	},
 	{
 		"slug": "ai-anthropic",
@@ -232,8 +232,8 @@
 		],
 		"version": "",
 		"license": "MIT",
-		"packageId": "@itkamianets/ai-anthropic",
-		"install": "Node.js 24. Not on npm yet: npm install github:IT-Kamianets/ai-anthropic",
+		"packageId": "@wawjs/ai-anthropic",
+		"install": "Node.js 24. npm install @wawjs/ai-anthropic",
 		"requirements": [
 			"Node.js 24 LTS",
 			"ai-core",
@@ -292,8 +292,8 @@
 		],
 		"version": "",
 		"license": "MIT",
-		"packageId": "@itkamianets/ai-unity",
-		"install": "Not on npm yet: npm install github:IT-Kamianets/ai-unity",
+		"packageId": "@wawjs/ai-unity",
+		"install": "npm install @wawjs/ai-unity",
 		"requirements": [
 			"Node.js 24 LTS",
 			"ai-core",
@@ -355,7 +355,7 @@
 				"text": "Assigns a material or changes its color or texture."
 			}
 		],
-		"example": "import { unityTools } from '@itkamianets/ai-unity';\n\nconst tools = unityTools({ project: 'C:/Projects/MyGame' });\n// unity.scene.read, unity.object.create, unity.object.transform,\n// unity.object.delete, unity.material.set"
+		"example": "import { unityTools } from '@wawjs/ai-unity';\n\nconst tools = unityTools({ project: 'C:/Projects/MyGame' });\n// unity.scene.read, unity.object.create, unity.object.transform,\n// unity.object.delete, unity.material.set"
 	},
 	{
 		"slug": "ai-assetra",
@@ -369,8 +369,8 @@
 		],
 		"version": "",
 		"license": "MIT",
-		"packageId": "@itkamianets/ai-assetra",
-		"install": "Not on npm yet: npm install github:IT-Kamianets/ai-assetra",
+		"packageId": "@wawjs/ai-assetra",
+		"install": "npm install @wawjs/ai-assetra",
 		"requirements": [
 			"Node.js 24 LTS",
 			"ai-core",
@@ -433,8 +433,8 @@
 		],
 		"version": "",
 		"license": "MIT",
-		"packageId": "@itkamianets/ai-firebase",
-		"install": "Not on npm yet: npm install github:IT-Kamianets/ai-firebase",
+		"packageId": "@wawjs/ai-firebase",
+		"install": "npm install @wawjs/ai-firebase",
 		"requirements": [
 			"Node.js 24 LTS",
 			"ai-core",
@@ -498,8 +498,8 @@
 		],
 		"version": "",
 		"license": "MIT",
-		"packageId": "@itkamianets/ai-workspace",
-		"install": "Node.js 24. Not on npm yet: npm install github:IT-Kamianets/ai-workspace",
+		"packageId": "@wawjs/ai-workspace",
+		"install": "Node.js 24. npm install @wawjs/ai-workspace",
 		"requirements": [
 			"Node.js 24 LTS",
 			"ai-core"

@@ -145,7 +145,7 @@ The contract between an agent and its apps: HTTP endpoints, streaming events, se
 
 | | |
 |---|---|
-| npm | `@itkamianets/ai-api-schema` |
+| npm | `@wawjs/ai-api-schema` |
 | Status | in progress |
 | Depends on | nothing |
 | Used by | [`ai-core`](#ai-core) |
@@ -185,7 +185,7 @@ The contract between an agent and its apps: HTTP endpoints, streaming events, se
 **Install:**
 
 ```text
-npm install @itkamianets/ai-api-schema
+npm install @wawjs/ai-api-schema
 ```
 
 Requirements:
@@ -202,7 +202,7 @@ The agent engine: model providers, tools, prompts, rules, skills, sessions, perm
 
 | | |
 |---|---|
-| npm | `@itkamianets/ai-core` |
+| npm | `@wawjs/ai-core` |
 | Status | in progress |
 | Depends on | [`ai-api-schema`](#ai-api-schema) |
 | Used by | [`ai-ollama`](#ai-ollama), [`ai-anthropic`](#ai-anthropic), [`ai-unity`](#ai-unity), [`ai-assetra`](#ai-assetra), [`ai-firebase`](#ai-firebase), [`ai-workspace`](#ai-workspace) |
@@ -235,9 +235,9 @@ The agent engine: model providers, tools, prompts, rules, skills, sessions, perm
 **Example:**
 
 ```ts
-import { createAgent } from '@itkamianets/ai-core';
-import { ollama } from '@itkamianets/ai-ollama';
-import { unityTools } from '@itkamianets/ai-unity';
+import { createAgent } from '@wawjs/ai-core';
+import { ollama } from '@wawjs/ai-ollama';
+import { unityTools } from '@wawjs/ai-unity';
 
 const agent = createAgent({
   name: 'my-agent',
@@ -253,7 +253,7 @@ await agent.chat();
 **Install:**
 
 ```text
-npm install @itkamianets/ai-core
+npm install @wawjs/ai-core
 ```
 
 Requirements:
@@ -271,7 +271,7 @@ Local models through Ollama: detect, install, configure, recommend, download, up
 
 | | |
 |---|---|
-| npm | `@itkamianets/ai-ollama` |
+| npm | `@wawjs/ai-ollama` |
 | Status | in progress |
 | Depends on | [`ai-core`](#ai-core) |
 | Used by | nothing in the framework |
@@ -300,8 +300,8 @@ Local models through Ollama: detect, install, configure, recommend, download, up
 **Example:**
 
 ```ts
-import { detectSystem } from '@itkamianets/ai-core';
-import { detectOllama, recommendModels, pullModel } from '@itkamianets/ai-ollama';
+import { detectSystem } from '@wawjs/ai-core';
+import { detectOllama, recommendModels, pullModel } from '@wawjs/ai-ollama';
 
 const status = await detectOllama();
 // Not installed: ask the user, then call installOllama().
@@ -313,7 +313,7 @@ await pullModel(model.name, (progress) => console.log(progress.percent));
 **Install:**
 
 ```text
-npm install @itkamianets/ai-ollama
+npm install @wawjs/ai-ollama
 ```
 
 Requirements:
@@ -328,7 +328,7 @@ Claude models through the Anthropic API: streaming chat with tool calls, prompt 
 
 | | |
 |---|---|
-| npm | `@itkamianets/ai-anthropic` |
+| npm | `@wawjs/ai-anthropic` |
 | Status | in progress |
 | Depends on | [`ai-core`](#ai-core) |
 | Used by | nothing in the framework |
@@ -369,7 +369,7 @@ await agent.chat();
 **Install:**
 
 ```text
-npm install @itkamianets/ai-anthropic
+npm install @wawjs/ai-anthropic
 ```
 
 Requirements:
@@ -388,7 +388,7 @@ Unity Editor tools: inspect scenes, create, move, rotate, scale and delete objec
 
 | | |
 |---|---|
-| npm | `@itkamianets/ai-unity` |
+| npm | `@wawjs/ai-unity` |
 | Status | in progress |
 | Depends on | [`ai-core`](#ai-core) |
 | Used by | nothing in the framework |
@@ -418,7 +418,7 @@ Unity Editor tools: inspect scenes, create, move, rotate, scale and delete objec
 **Example:**
 
 ```ts
-import { unityTools } from '@itkamianets/ai-unity';
+import { unityTools } from '@wawjs/ai-unity';
 
 const tools = unityTools({ project: 'C:/Projects/MyGame' });
 // unity.scene.read, unity.object.create, unity.object.transform,
@@ -428,7 +428,7 @@ const tools = unityTools({ project: 'C:/Projects/MyGame' });
 **Install:**
 
 ```text
-npm install @itkamianets/ai-unity
+npm install @wawjs/ai-unity
 ```
 
 Requirements:
@@ -444,7 +444,7 @@ Assetra tools: search, download, upload and manage 3D models in the shared libra
 
 | | |
 |---|---|
-| npm | `@itkamianets/ai-assetra` |
+| npm | `@wawjs/ai-assetra` |
 | Status | in progress |
 | Depends on | [`ai-core`](#ai-core) |
 | Used by | nothing in the framework |
@@ -472,7 +472,7 @@ Assetra tools: search, download, upload and manage 3D models in the shared libra
 **Install:**
 
 ```text
-npm install @itkamianets/ai-assetra
+npm install @wawjs/ai-assetra
 ```
 
 Requirements:
@@ -487,7 +487,7 @@ Firebase tools: Authentication, Firestore, Realtime Database and Cloud Storage f
 
 | | |
 |---|---|
-| npm | `@itkamianets/ai-firebase` |
+| npm | `@wawjs/ai-firebase` |
 | Status | in progress |
 | Depends on | [`ai-core`](#ai-core) |
 | Used by | nothing in the framework |
@@ -515,7 +515,7 @@ Firebase tools: Authentication, Firestore, Realtime Database and Cloud Storage f
 **Install:**
 
 ```text
-npm install @itkamianets/ai-firebase
+npm install @wawjs/ai-firebase
 ```
 
 Requirements:
@@ -530,7 +530,7 @@ Workspace tools: list, read, search, write and edit files, and run commands, ins
 
 | | |
 |---|---|
-| npm | `@itkamianets/ai-workspace` |
+| npm | `@wawjs/ai-workspace` |
 | Status | in progress |
 | Depends on | [`ai-core`](#ai-core) |
 | Used by | nothing in the framework |
@@ -572,7 +572,7 @@ const agent = createAgent({
 **Install:**
 
 ```text
-npm install @itkamianets/ai-workspace
+npm install @wawjs/ai-workspace
 ```
 
 Requirements:

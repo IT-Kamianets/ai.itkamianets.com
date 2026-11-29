@@ -38,7 +38,7 @@ for (const item of packages) {
 	assert(GROUPS.includes(item.group), `Unknown group: ${item.group}`);
 	assert(STATUSES.includes(item.status), `Unknown status: ${item.slug}`);
 	assert(
-		item.packageId === `@itkamianets/${item.slug}`,
+		item.packageId === `@wawjs/${item.slug}`,
 		`Invalid npm name: ${item.slug} (${item.packageId})`,
 	);
 	assert(item.status !== 'released' || item.version, `Released without a version: ${item.slug}`);

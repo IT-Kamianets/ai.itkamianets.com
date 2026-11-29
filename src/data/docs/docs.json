@@ -176,7 +176,7 @@
 					},
 					{
 						"type": "code",
-						"code": "git clone https://github.com/IT-Kamianets/ai-core\ncd ai-core && npm install && npm link\ncd ../<agent-name> && npm link @itkamianets/ai-core"
+						"code": "git clone https://github.com/IT-Kamianets/ai-core\ncd ai-core && npm install && npm link\ncd ../<agent-name> && npm link @wawjs/ai-core"
 					}
 				]
 			}
@@ -224,7 +224,7 @@
 					},
 					{
 						"type": "code",
-						"code": "npm install -g @itkamianets/open-unity-cli\nopen-unity"
+						"code": "npm install -g @wawjs/open-unity-cli\nopen-unity"
 					}
 				]
 			},
