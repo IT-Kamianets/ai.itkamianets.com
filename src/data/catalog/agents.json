@@ -64,17 +64,26 @@
 				"text": "The waw-code command: rules from the team's conventions, one skill per framework, Claude by default and local models through Ollama."
 			}
 		],
-		"applications": [],
+		"applications": [
+			{
+				"name": "wawCode app",
+				"text": "A web client for waw-code --serve: Google sign-in, projects that group sessions, and a chat with tool calls and approvals. Built from the Agent App starter; phone and desktop builds come later.",
+				"url": "https://github.com/WebArtWork/waw-code-app",
+				"constructorSlug": "app"
+			}
+		],
 		"features": [
 			"Reads, searches and edits code and runs builds and tests in one folder.",
 			"Knows each framework's layout, rules and checks through its skills.",
 			"Asks before every change and command; never commits, pushes or publishes unless asked.",
-			"Claude by default, or a local coding model through Ollama."
+			"Claude by default, or a local coding model through Ollama.",
+			"A web app that drives it from the browser, with projects saved to your Google account."
 		],
 		"roadmap": [
 			"Try it on real tasks and add rules for what it gets wrong",
 			"Unity scene work through ai-unity",
-			"The team backlog as a tool"
+			"The team backlog as a tool",
+			"Deploy the wawCode app"
 		]
 	}
 ]

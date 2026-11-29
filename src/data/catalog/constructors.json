@@ -84,6 +84,7 @@
 			"A desktop window for a command-line agent"
 		],
 		"examples": [
+			"wawCode app",
 			"openUnity app"
 		],
 		"packages": [

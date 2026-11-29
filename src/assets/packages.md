@@ -98,7 +98,7 @@ For apps that drive an agent over its HTTP API. Built on the ngx-default Angular
 |---|---|
 | Kind | A web, phone and desktop app for an agent |
 | Status | in progress |
-| Built with it | openUnity app |
+| Built with it | wawCode app, openUnity app |
 | Starts with | [`ai-api-schema`](#ai-api-schema) |
 | Adds when needed | - |
 | Your packages | `<agent>-app` |
@@ -132,7 +132,7 @@ Works in the developer's checkout from the terminal and knows the Web Art Work a
 | Constructor | CLI Agent |
 | Framework packages | [`ai-core`](#ai-core), [`ai-anthropic`](#ai-anthropic), [`ai-ollama`](#ai-ollama), [`ai-workspace`](#ai-workspace) |
 | Own packages | `waw-code-cli` |
-| Applications | - |
+| Applications | wawCode app (https://github.com/WebArtWork/waw-code-app) |
 | Page | https://ai.itkamianets.com/agents/waw-code |
 
 ## Schemas
