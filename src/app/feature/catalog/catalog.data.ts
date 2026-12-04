@@ -98,7 +98,7 @@ export const catalogConstructors = constructorsData as CatalogConstructor[];
 export const catalogAgents = agentsData as CatalogAgent[];
 
 /** From generic to specific, the same order as the architecture. */
-const PACKAGE_GROUP_ORDER = ['Schemas', 'Core', 'Providers', 'Integrations'];
+const PACKAGE_GROUP_ORDER = ['Schemas', 'Core', 'Providers', 'Integrations', 'Clients'];
 
 export const packageGroups: PackageGroup[] = PACKAGE_GROUP_ORDER.map((name) => ({
 	name,

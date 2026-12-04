@@ -6,7 +6,7 @@ Every package of the IT Kamianets AI Framework (also called AI ITKP): what it do
 - Source: https://github.com/IT-Kamianets
 - This file: https://ai.itkamianets.com/packages.md (generated from the website catalog on every build)
 
-8 packages: 1 schemas, 1 core, 2 providers, 4 integrations. 2 constructors, 2 agents.
+10 packages: 1 schemas, 1 core, 2 providers, 4 integrations, 2 clients. 3 constructors, 2 agents.
 
 **Status: the framework is being designed.** Packages marked planned are not on npm yet; their names and APIs may still change.
 
@@ -71,9 +71,18 @@ Tools for one service or program each, which ai-core runs with permission checks
 | [`ai-firebase`](#ai-firebase) | Firebase tools: Authentication, Firestore, Realtime Database and Cloud Storage for an agent. | `ai-core` |
 | [`ai-workspace`](#ai-workspace) | Workspace tools: list, read, search, write and edit files, and run commands, inside one folder. | `ai-core` |
 
+### Clients
+
+Code for the apps that drive an agent over its HTTP API: a typed client and UI components.
+
+| Package | What it does | Depends on |
+|---|---|---|
+| [`ai-client`](#ai-client) | A typed client for the agent HTTP API: every endpoint, streamed events and the chat transcript, for any JavaScript app. | `ai-api-schema` |
+| [`ai-ngx`](#ai-ngx) | Angular components for an agent: connect, projects with their sessions, and the chat with tool calls and approvals. | `ai-client` |
+
 ## Constructors
 
-A constructor is a starter repository for one kind of project: an agent you run as a command, or an app that drives an agent over its HTTP API.
+A constructor is a starter repository for one kind of project: an agent you run as a command, an app that drives an agent over its HTTP API, or a server that runs several agents.
 
 ### CLI Agent
 
@@ -92,18 +101,33 @@ For agents people run as a command in the terminal. The same agent can also serv
 
 ### Agent App
 
-For apps that drive an agent over its HTTP API. Built on the ngx-default Angular template: Google sign-in, projects saved to the account, and a chat with tool calls and approvals. It ships to the web today; Android and iOS with Capacitor and Windows, macOS and Linux with Electron come next. The agent itself runs elsewhere, usually on the user's computer.
+For apps that drive an agent over its HTTP API. Built on the ngx-default Angular template with its public pages and SEO: Google sign-in, settings synced to the account, and the chat and projects from ai-ngx. Projects and sessions live on the agent, so its terminal and every app see the same ones. It ships to the web today; Android and iOS with Capacitor and Windows, macOS and Linux with Electron come next. The agent itself runs elsewhere, usually on the user's computer.
 
 | | |
 |---|---|
 | Kind | A web, phone and desktop app for an agent |
 | Status | in progress |
 | Built with it | wawCode app, openUnity app |
-| Starts with | [`ai-api-schema`](#ai-api-schema) |
-| Adds when needed | - |
+| Starts with | [`ai-client`](#ai-client), [`ai-ngx`](#ai-ngx) |
+| Adds when needed | [`ai-api-schema`](#ai-api-schema) |
 | Your packages | `<agent>-app` |
 | Starter repository | https://github.com/IT-Kamianets/ai-constructor-app |
 | Page | https://ai.itkamianets.com/constructors/app |
+
+### Agent Server
+
+For a server that runs several command-line agents side by side, such as wawCode and openUnity. A web app on the ngx-default Angular template ships as static files with an nginx config, and GitHub Actions deploys both over SSH. Agents are installed over SSH with the ai-server command, kept running by systemd and balanced by nginx across their instances. There is no backend of its own: the web app talks to the agents' HTTP API.
+
+| | |
+|---|---|
+| Kind | Many agents on one Ubuntu server |
+| Status | planned |
+| Built with it |  |
+| Starts with | [`ai-client`](#ai-client), [`ai-ngx`](#ai-ngx) |
+| Adds when needed | - |
+| Your packages | `<name>-server` |
+| Starter repository | https://github.com/IT-Kamianets/ai-constructor-server |
+| Page | https://ai.itkamianets.com/constructors/server |
 
 ## Agents
 
@@ -148,7 +172,7 @@ The contract between an agent and its apps: HTTP endpoints, streaming events, se
 | npm | `@wawjs/ai-api-schema` |
 | Status | in progress |
 | Depends on | nothing |
-| Used by | [`ai-core`](#ai-core) |
+| Used by | [`ai-core`](#ai-core), [`ai-client`](#ai-client) |
 | Repository | https://github.com/IT-Kamianets/ai-api-schema |
 | Page | https://ai.itkamianets.com/packages/ai-api-schema |
 
@@ -158,7 +182,7 @@ The contract between an agent and its apps: HTTP endpoints, streaming events, se
 
 **Includes:**
 
-- Version 0.1: six schema files for agent info, sessions, messages, events, approvals and requests.
+- Version 0.2: schema files for agent info, sessions, projects, messages, events, approvals and requests.
 - Generated TypeScript types and an example of every event, checked in the tests.
 
 **API:**
@@ -218,6 +242,7 @@ The agent engine: model providers, tools, prompts, rules, skills, sessions, perm
 - Agent loop, providers, tools with permission checks, prompts, rules and skills.
 - Terminal chat, one-shot runs and sessions on disk.
 - System detection, MCP client and the HTTP API with streaming, on this computer only by default.
+- Projects with their own working folder under a workspaces root, shared by the terminal and the HTTP API.
 
 **API:**
 
@@ -544,6 +569,7 @@ Workspace tools: list, read, search, write and edit files, and run commands, ins
 **Includes:**
 
 - Seven tools for files and commands, tested on Windows, including links that point outside.
+- Without a root it works in the session's folder, such as the folder of its project.
 
 **API:**
 
@@ -579,3 +605,115 @@ Requirements:
 
 - Node.js 24 LTS
 - ai-core
+
+## Clients
+
+Code for the apps that drive an agent over its HTTP API: a typed client and UI components.
+
+### ai-client
+
+A typed client for the agent HTTP API: every endpoint, streamed events and the chat transcript, for any JavaScript app.
+
+| | |
+|---|---|
+| npm | `@wawjs/ai-client` |
+| Status | in progress |
+| Depends on | [`ai-api-schema`](#ai-api-schema) |
+| Used by | [`ai-ngx`](#ai-ngx) |
+| Repository | https://github.com/IT-Kamianets/ai-client |
+| Page | https://ai.itkamianets.com/packages/ai-client |
+
+**Purpose.** Every app that drives an agent needs the same code: requests with the token, reading the event stream, checking the schema version and turning events into a chat. ai-client holds it once, with no framework, so Angular, React, Vue, Electron and Node.js scripts share it.
+
+**Usage.** Create an AgentClient with the agent address and token, then call its methods. sendMessage returns the streamed events; applyEvent folds them into a transcript an app can show.
+
+**Includes:**
+
+- Every endpoint of schema 0.2, with errors as AgentApiError and a version check on the first answer.
+- Tested against a real ai-core agent.
+
+**API:**
+
+| Member | What it does |
+|---|---|
+| `AgentClient` | One agent: info, sessions, projects, sendMessage, approve and cancel. |
+| `applyEvent, fromSession` | Build the transcript from streamed events or a saved session. |
+| `AgentApiError, ContractError` | An error answer of the agent, or an answer that breaks the schema. |
+
+**Example:**
+
+```ts
+import { AgentClient, applyEvent, emptyTranscript } from '@wawjs/ai-client';
+
+const client = new AgentClient({ url: 'http://127.0.0.1:53011', token });
+const session = await client.createSession({ title: 'Docs' });
+let transcript = emptyTranscript;
+for await (const event of client.sendMessage(session.id, 'List the files')) {
+  transcript = applyEvent(transcript, event);
+}
+```
+
+**Install:**
+
+```text
+npm install @wawjs/ai-client
+```
+
+Requirements:
+
+- A browser or Node.js 24 with fetch
+
+### ai-ngx
+
+Angular components for an agent: connect, projects with their sessions, and the chat with tool calls and approvals.
+
+| | |
+|---|---|
+| npm | `@wawjs/ai-ngx` |
+| Status | in progress |
+| Depends on | [`ai-client`](#ai-client) |
+| Used by | nothing in the framework |
+| Repository | https://github.com/IT-Kamianets/ai-ngx |
+| Page | https://ai.itkamianets.com/packages/ai-ngx |
+
+**Purpose.** The Agent App and Agent Server starters, and apps built from them, show the same screens. ai-ngx keeps those screens in one package. They show what the agent holds and send what the user does, with no logic the agent's terminal could not also do.
+
+**Usage.** Add provideAiAgent to the app config, guard the agent pages with aiConnectedGuard and place the components on your pages. They emit outputs and the app navigates.
+
+**Includes:**
+
+- Three components, the agent store and Ukrainian for every string.
+
+**API:**
+
+| Member | What it does |
+|---|---|
+| `<ai-chat>` | The chat of one session. |
+| `<ai-projects>` | Projects with their sessions. |
+| `<ai-connect>` | The form that connects to an agent. |
+| `provideAiAgent, aiConnectedGuard` | The agent store and the route guard. |
+
+**Example:**
+
+```ts
+import { AiChatComponent, AiAgentStore } from '@wawjs/ai-ngx';
+
+@Component({
+  imports: [AiChatComponent],
+  template: `<ai-chat [client]="store.client()!" [sessionId]="id()" />`,
+})
+export class SessionPage {
+  protected readonly store = inject(AiAgentStore);
+  readonly id = input.required<string>();
+}
+```
+
+**Install:**
+
+```text
+npm install @wawjs/ai-ngx
+```
+
+Requirements:
+
+- Angular 22 with @wawjs/ngx-ui and @wawjs/ngx-translate, as in ngx-default

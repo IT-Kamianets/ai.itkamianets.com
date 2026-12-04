@@ -71,7 +71,8 @@
 							"**Core** (1): `ai-core`, the agent engine. It has no domain logic.",
 							"**Providers** (2): `ai-ollama` for local models and `ai-anthropic` for Claude.",
 							"**Integrations** (4): `ai-workspace`, `ai-unity`, `ai-assetra`, `ai-firebase`. Tools for one service or program each.",
-							"**Constructors** (2): the CLI Agent starter repository, `ai-constructor-cli`, and the Agent App starter repository, `ai-constructor-app`.",
+							"**Clients** (2): `ai-client`, a typed client for the HTTP API, and `ai-ngx`, Angular components for the chat and projects.",
+							"**Constructors** (3): the CLI Agent starter repository, `ai-constructor-cli`, the Agent App starter repository, `ai-constructor-app`, and the Agent Server starter repository, `ai-constructor-server`.",
 							"**Agents** (2): wawCode, the coding agent of Web Art Work, and openUnity, an agent for the Unity Editor."
 						]
 					}

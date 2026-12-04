@@ -36,6 +36,10 @@ const GROUPS = [
 		name: 'Integrations',
 		text: 'Tools for one service or program each, which ai-core runs with permission checks.',
 	},
+	{
+		name: 'Clients',
+		text: 'Code for the apps that drive an agent over its HTTP API: a typed client and UI components.',
+	},
 ];
 
 const usedBy = (slug) =>
@@ -192,7 +196,7 @@ ${packages
 
 ## Constructors
 
-A constructor is a starter repository for one kind of project: an agent you run as a command, or an app that drives an agent over its HTTP API.
+A constructor is a starter repository for one kind of project: an agent you run as a command, an app that drives an agent over its HTTP API, or a server that runs several agents.
 
 ${constructors.map(constructorSection).join('\n')}
 ## Agents

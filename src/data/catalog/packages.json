@@ -16,7 +16,7 @@
 		],
 		"usage": "Import the types in a TypeScript app, or validate requests and events against the JSON Schema files with any validator. Every response carries the schema version, so an app can tell when the agent is newer than it knows.",
 		"current": [
-			"Version 0.1: six schema files for agent info, sessions, messages, events, approvals and requests.",
+			"Version 0.2: schema files for agent info, sessions, projects, messages, events, approvals and requests.",
 			"Generated TypeScript types and an example of every event, checked in the tests."
 		],
 		"features": [
@@ -80,7 +80,8 @@
 		"current": [
 			"Agent loop, providers, tools with permission checks, prompts, rules and skills.",
 			"Terminal chat, one-shot runs and sessions on disk.",
-			"System detection, MCP client and the HTTP API with streaming, on this computer only by default."
+			"System detection, MCP client and the HTTP API with streaming, on this computer only by default.",
+			"Projects with their own working folder under a workspaces root, shared by the terminal and the HTTP API."
 		],
 		"features": [
 			"Agent loop: call the model, run the tools it asks for, return the results, until the task is done or the agent needs the user.",
@@ -506,7 +507,8 @@
 		],
 		"usage": "Add workspaceTools({ root }) to the agent's tools. readOnly offers only the read tools; commands: false leaves out shell.run.",
 		"current": [
-			"Seven tools for files and commands, tested on Windows, including links that point outside."
+			"Seven tools for files and commands, tested on Windows, including links that point outside.",
+			"Without a root it works in the session's folder, such as the folder of its project."
 		],
 		"features": [
 			"files.list, files.read with line numbers, and files.search by regular expression and glob.",
@@ -545,5 +547,121 @@
 			}
 		],
 		"example": "import { createAgent } from 'ai-core';\nimport { workspaceTools } from 'ai-workspace';\n\nconst root = process.cwd();\nconst agent = createAgent({\n  name: 'coder',\n  provider,\n  tools: workspaceTools({ root }),\n  cwd: root,\n});"
+	},
+	{
+		"slug": "ai-client",
+		"name": "ai-client",
+		"group": "Clients",
+		"status": "in-progress",
+		"summary": "A typed client for the agent HTTP API: every endpoint, streamed events and the chat transcript, for any JavaScript app.",
+		"purpose": "Every app that drives an agent needs the same code: requests with the token, reading the event stream, checking the schema version and turning events into a chat. ai-client holds it once, with no framework, so Angular, React, Vue, Electron and Node.js scripts share it.",
+		"dependencies": [
+			"ai-api-schema"
+		],
+		"version": "",
+		"license": "MIT",
+		"packageId": "@wawjs/ai-client",
+		"install": "npm install @wawjs/ai-client",
+		"requirements": [
+			"A browser or Node.js 24 with fetch"
+		],
+		"usage": "Create an AgentClient with the agent address and token, then call its methods. sendMessage returns the streamed events; applyEvent folds them into a transcript an app can show.",
+		"current": [
+			"Every endpoint of schema 0.2, with errors as AgentApiError and a version check on the first answer.",
+			"Tested against a real ai-core agent."
+		],
+		"features": [
+			"Sessions, projects, messages, approvals and cancel.",
+			"Server-sent events read with fetch, so the token stays in a header.",
+			"A transcript model of text, tool calls and approvals, shared by every chat screen.",
+			"Agent addresses as URLs or site paths behind nginx, such as /agents/waw-code."
+		],
+		"examples": [
+			"ai-ngx builds its chat and projects on it."
+		],
+		"roadmap": [
+			"Retry and reconnect for long turns",
+			"Version 1 with schema 1"
+		],
+		"related": [
+			"ai-api-schema",
+			"ai-ngx",
+			"ai-core"
+		],
+		"optional": [],
+		"api": [
+			{
+				"name": "AgentClient",
+				"text": "One agent: info, sessions, projects, sendMessage, approve and cancel."
+			},
+			{
+				"name": "applyEvent, fromSession",
+				"text": "Build the transcript from streamed events or a saved session."
+			},
+			{
+				"name": "AgentApiError, ContractError",
+				"text": "An error answer of the agent, or an answer that breaks the schema."
+			}
+		],
+		"example": "import { AgentClient, applyEvent, emptyTranscript } from '@wawjs/ai-client';\n\nconst client = new AgentClient({ url: 'http://127.0.0.1:53011', token });\nconst session = await client.createSession({ title: 'Docs' });\nlet transcript = emptyTranscript;\nfor await (const event of client.sendMessage(session.id, 'List the files')) {\n  transcript = applyEvent(transcript, event);\n}"
+	},
+	{
+		"slug": "ai-ngx",
+		"name": "ai-ngx",
+		"group": "Clients",
+		"status": "in-progress",
+		"summary": "Angular components for an agent: connect, projects with their sessions, and the chat with tool calls and approvals.",
+		"purpose": "The Agent App and Agent Server starters, and apps built from them, show the same screens. ai-ngx keeps those screens in one package. They show what the agent holds and send what the user does, with no logic the agent's terminal could not also do.",
+		"dependencies": [
+			"ai-client"
+		],
+		"version": "",
+		"license": "MIT",
+		"packageId": "@wawjs/ai-ngx",
+		"install": "npm install @wawjs/ai-ngx @wawjs/ai-client",
+		"requirements": [
+			"Angular 22 with @wawjs/ngx-ui and @wawjs/ngx-translate, as in ngx-default"
+		],
+		"usage": "Add provideAiAgent to the app config, guard the agent pages with aiConnectedGuard and place the components on your pages. They emit outputs and the app navigates.",
+		"current": [
+			"Three components, the agent store and Ukrainian for every string."
+		],
+		"features": [
+			"Chat with streamed replies, tool calls, approvals, Stop and a queued message.",
+			"Projects and sessions: create, rename, move and delete, on the agent.",
+			"Connect to an agent by address and token; the token stays on the device.",
+			"Light and dark themes, keyboard access and phone width."
+		],
+		"examples": [
+			"The Agent App starter uses all three components."
+		],
+		"roadmap": [
+			"Settings of the agent: model and provider",
+			"Components the Agent Server needs: installed agents and the catalog"
+		],
+		"related": [
+			"ai-client",
+			"ai-api-schema"
+		],
+		"optional": [],
+		"api": [
+			{
+				"name": "<ai-chat>",
+				"text": "The chat of one session."
+			},
+			{
+				"name": "<ai-projects>",
+				"text": "Projects with their sessions."
+			},
+			{
+				"name": "<ai-connect>",
+				"text": "The form that connects to an agent."
+			},
+			{
+				"name": "provideAiAgent, aiConnectedGuard",
+				"text": "The agent store and the route guard."
+			}
+		],
+		"example": "import { AiChatComponent, AiAgentStore } from '@wawjs/ai-ngx';\n\n@Component({\n  imports: [AiChatComponent],\n  template: `<ai-chat [client]=\"store.client()!\" [sessionId]=\"id()\" />`,\n})\nexport class SessionPage {\n  protected readonly store = inject(AiAgentStore);\n  readonly id = input.required<string>();\n}"
 	}
 ]
