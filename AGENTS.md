@@ -32,8 +32,10 @@ APIs must be imported from `@wawjs/ngx-default`.
   (`ai-<provider>`), integrations (`ai-<service>`), constructors (`ai-constructor-*` starter
   repositories), agent packages (`<agent>-*`, outside the catalog). openUnity is the first agent.
 - Edit the catalog JSON, not generated output: `src/assets/packages.md` is written by
-  `tools/catalog/generate-packages-md.mjs` on every build, and `tools/catalog/validate-catalog.mjs`
-  checks names, links and dependencies.
+  `tools/catalog/generate-packages-md.mjs` on every build, `src/assets/agents.json` (served at
+  `/agents.json`, read by `ai-server add <name>` and the Agent Server web app) by
+  `tools/catalog/generate-agents-json.mjs` from the agents that have a `server` entry, and
+  `tools/catalog/validate-catalog.mjs` checks names, links and dependencies.
 - English strings are the translation keys; Ukrainian (the default language) lives in `src/i18n/ua.json`.
   Every new visible string needs its Ukrainian entry.
 - SEO metadata (`company.json` `pageSeo`, `index.html`) is Ukrainian only.

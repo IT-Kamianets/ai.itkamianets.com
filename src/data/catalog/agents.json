@@ -77,13 +77,22 @@
 			"Knows each framework's layout, rules and checks through its skills.",
 			"Asks before every change and command; never commits, pushes or publishes unless asked.",
 			"Claude by default, or a local coding model through Ollama.",
-			"A web app that drives it from the browser, with projects saved to your Google account."
+			"A web app that drives it from the browser, with projects saved to your Google account.",
+			"Runs on a server: sudo ai-server add waw-code (Agent Server constructor)"
 		],
 		"roadmap": [
 			"Try it on real tasks and add rules for what it gets wrong",
 			"Unity scene work through ai-unity",
 			"The team backlog as a tool",
 			"Deploy the wawCode app"
-		]
+		],
+		"server": {
+			"package": "@wawjs/waw-code",
+			"port": 53012,
+			"envPrefix": "WAW_CODE",
+			"env": [
+				"ANTHROPIC_API_KEY"
+			]
+		}
 	}
 ]

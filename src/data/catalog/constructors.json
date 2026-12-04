@@ -145,7 +145,7 @@
 		"icon": "layers",
 		"kind": "app",
 		"tagline": "Many agents on one Ubuntu server",
-		"status": "planned",
+		"status": "in-progress",
 		"repo": "ai-constructor-server",
 		"description": "For a server that runs several command-line agents side by side, such as wawCode and openUnity. A web app on the ngx-default Angular template ships as static files with an nginx config, and GitHub Actions deploys both over SSH. Agents are installed over SSH with the ai-server command, kept running by systemd and balanced by nginx across their instances. There is no backend of its own: the web app talks to the agents' HTTP API.",
 		"agentTypes": [
@@ -153,7 +153,9 @@
 			"Hosted agents for apps on phones and desktops",
 			"Several instances of one busy agent"
 		],
-		"examples": [],
+		"examples": [
+			"wawServer"
+		],
 		"packages": [
 			"ai-client",
 			"ai-ngx"

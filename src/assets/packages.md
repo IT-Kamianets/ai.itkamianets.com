@@ -121,8 +121,8 @@ For a server that runs several command-line agents side by side, such as wawCode
 | | |
 |---|---|
 | Kind | Many agents on one Ubuntu server |
-| Status | planned |
-| Built with it |  |
+| Status | in progress |
+| Built with it | wawServer |
 | Starts with | [`ai-client`](#ai-client), [`ai-ngx`](#ai-ngx) |
 | Adds when needed | - |
 | Your packages | `<name>-server` |

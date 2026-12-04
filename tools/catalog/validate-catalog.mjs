@@ -57,8 +57,17 @@ for (const item of constructors) {
 }
 const constructorKind = new Map(constructors.map((item) => [item.slug, item.kind]));
 
+const serverPorts = new Set();
 for (const item of agents) {
 	assert(STATUSES.includes(item.status));
+	if (item.server) {
+		// agents.json for ai-server: an npm package with a command, on its own default port.
+		assert(/^@wawjs\/[a-z0-9][a-z0-9-]*$/.test(item.server.package), `Server package must be @wawjs/<name>: ${item.slug}`);
+		assert(Number.isInteger(item.server.port) && item.server.port >= 1024 && item.server.port <= 65535, `Server port: ${item.slug}`);
+		assert(!serverPorts.has(item.server.port), `Two agents share port ${item.server.port}`);
+		serverPorts.add(item.server.port);
+		assert(/^[a-z0-9][a-z0-9-]{0,39}$/.test(item.slug), `Agent slug cannot be an ai-server name: ${item.slug}`);
+	}
 	assert(
 		constructors.some((constructor) => constructor.slug === item.constructorSlug),
 		`Unknown constructor for ${item.slug}: ${item.constructorSlug}`,
