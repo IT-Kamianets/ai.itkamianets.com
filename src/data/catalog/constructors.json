@@ -74,14 +74,14 @@
 		"name": "Agent App",
 		"icon": "transfer-horizontal",
 		"kind": "app",
-		"tagline": "A web, phone and desktop app for an agent",
+		"tagline": "A web and desktop app for your agents",
 		"status": "in-progress",
 		"repo": "ai-constructor-app",
-		"description": "For apps that drive an agent over its HTTP API. Built on the ngx-default Angular template with its public pages and SEO: Google sign-in, settings synced to the account, and the chat and projects from ai-ngx. Projects and sessions live on the agent, so its terminal and every app see the same ones. It ships to the web today; Android and iOS with Capacitor and Windows, macOS and Linux with Electron come next. The agent itself runs elsewhere, usually on the user's computer.",
+		"description": "For apps that drive agents over their HTTP API. Built on the ngx-default Angular template with its public pages and SEO: Google sign-in, settings synced to the account, and the chat and projects from ai-ngx. Projects and sessions live on the agent, so its terminal and every app see the same ones. In settings you choose the agent and the model new sessions run on. The desktop app (Electron) is also a host: it installs agent CLIs from npm and runs them, and installs Ollama and downloads models, so one computer serves its agents to every device.",
 		"agentTypes": [
-			"A chat client for an agent on another device",
-			"A phone remote for an agent on a workstation",
-			"A desktop window for a command-line agent"
+			"A chat client for agents on another device",
+			"A desktop app that installs and runs agents and local models",
+			"A phone remote for an agent on a workstation"
 		],
 		"examples": [
 			"wawCode app",
@@ -89,14 +89,17 @@
 		],
 		"packages": [
 			"ai-client",
-			"ai-ngx"
+			"ai-ngx",
+			"ai-host"
 		],
 		"optional": [
 			"ai-api-schema"
 		],
 		"features": [
 			"Chat with streamed replies and tool calls, as the HTTP API sends them",
-			"Choose which agent to connect to",
+			"Choose the agent and the model in settings",
+			"Desktop app as a host: installs agent CLIs from npm and runs them",
+			"Installs Ollama and downloads the models that fit the computer",
 			"Google sign-in, with settings and saved agent addresses synced to the account",
 			"Projects and sessions from the agent, the same as in its terminal"
 		],
@@ -108,6 +111,10 @@
 			{
 				"path": "src/app/pages/",
 				"text": "the pages: landing, sign-in, connect, projects, session, profile and settings"
+			},
+			{
+				"path": "electron/",
+				"text": "the desktop app: Electron with the ai-host plugin, sign-in in the system browser, installers and updates"
 			},
 			{
 				"path": "scripts/dev-agent.mjs",
@@ -135,80 +142,8 @@
 		],
 		"setup": [
 			"Clone the starter repository under your app's name and follow its AGENTS.md.",
-			"Point it at your agent's HTTP API.",
-			"Build the screens your agent needs, then publish to the web, the app stores and desktop."
-		]
-	},
-	{
-		"slug": "server",
-		"name": "Agent Server",
-		"icon": "layers",
-		"kind": "app",
-		"tagline": "Many agents on one Ubuntu server",
-		"status": "in-progress",
-		"repo": "ai-constructor-server",
-		"description": "For a server that runs several command-line agents side by side, such as wawCode and openUnity. A web app on the ngx-default Angular template ships as static files with an nginx config, and GitHub Actions deploys both over SSH. Agents are installed over SSH with the ai-server command, kept running by systemd and balanced by nginx across their instances. There is no backend of its own: the web app talks to the agents' HTTP API.",
-		"agentTypes": [
-			"A team server with several agents",
-			"Hosted agents for apps on phones and desktops",
-			"Several instances of one busy agent"
-		],
-		"examples": [
-			"wawServer"
-		],
-		"packages": [
-			"ai-client",
-			"ai-ngx"
-		],
-		"optional": [],
-		"features": [
-			"Pages to sign in, see the installed agents, browse the catalog and chat with an agent",
-			"ai-server add, remove, update and list, over SSH only",
-			"systemd units that restart on failure and start at boot",
-			"nginx upstreams per agent with sticky sessions and streaming",
-			"One-line setup of Ubuntu 24.04: Node.js, nginx, firewall and certificates"
-		],
-		"contents": [
-			{
-				"path": "src/",
-				"text": "the Angular app: the sign-in, agents and agent pages"
-			},
-			{
-				"path": "nginx/",
-				"text": "the nginx snippet the server's site includes, copied into dist with the app"
-			},
-			{
-				"path": "setup.sh",
-				"text": "prepares a fresh Ubuntu 24.04 server: Node.js, nginx, an ai user, ufw and certbot"
-			},
-			{
-				"path": ".github/workflows/",
-				"text": "builds the app, deploys dist over SSH and reloads nginx"
-			},
-			{
-				"path": "package.json",
-				"text": "Angular, the @wawjs packages, and the scripts to run, build and test"
-			},
-			{
-				"path": "AGENTS.md",
-				"text": "the guide for you and your AI agent: what to build first and the framework's rules"
-			},
-			{
-				"path": "CLAUDE.md",
-				"text": "one line that points Claude Code to AGENTS.md"
-			},
-			{
-				"path": "README.md",
-				"text": "a short start for people"
-			}
-		],
-		"generated": [
-			"<name>-server"
-		],
-		"setup": [
-			"Clone the starter repository under your server's name and follow its AGENTS.md.",
-			"Run setup.sh on a fresh Ubuntu 24.04 server, then add agents with ai-server add.",
-			"Add the deploy secrets to GitHub: every push then builds the web app and publishes it with the nginx config."
+			"Point it at your agent's HTTP API, or install agents from the desktop app.",
+			"Build the screens your agent needs, then publish to the web and desktop."
 		]
 	}
 ]

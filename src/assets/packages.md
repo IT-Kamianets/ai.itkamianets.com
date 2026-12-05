@@ -6,7 +6,7 @@ Every package of the IT Kamianets AI Framework (also called AI ITKP): what it do
 - Source: https://github.com/IT-Kamianets
 - This file: https://ai.itkamianets.com/packages.md (generated from the website catalog on every build)
 
-10 packages: 1 schemas, 1 core, 2 providers, 4 integrations, 2 clients. 3 constructors, 2 agents.
+11 packages: 1 schemas, 1 core, 2 providers, 4 integrations, 3 clients. 2 constructors, 2 agents.
 
 **Status: the framework is being designed.** Packages marked planned are not on npm yet; their names and APIs may still change.
 
@@ -79,6 +79,7 @@ Code for the apps that drive an agent over its HTTP API: a typed client and UI c
 |---|---|---|
 | [`ai-client`](#ai-client) | A typed client for the agent HTTP API: every endpoint, streamed events and the chat transcript, for any JavaScript app. | `ai-api-schema` |
 | [`ai-ngx`](#ai-ngx) | Angular components for an agent: connect, projects with their sessions, and the chat with tool calls and approvals. | `ai-client` |
+| [`ai-host`](#ai-host) | The desktop app as an agent host: installs agent CLIs from npm and runs them, installs Ollama and downloads models. | `ai-core`, `ai-ollama` |
 
 ## Constructors
 
@@ -101,33 +102,18 @@ For agents people run as a command in the terminal. The same agent can also serv
 
 ### Agent App
 
-For apps that drive an agent over its HTTP API. Built on the ngx-default Angular template with its public pages and SEO: Google sign-in, settings synced to the account, and the chat and projects from ai-ngx. Projects and sessions live on the agent, so its terminal and every app see the same ones. It ships to the web today; Android and iOS with Capacitor and Windows, macOS and Linux with Electron come next. The agent itself runs elsewhere, usually on the user's computer.
+For apps that drive agents over their HTTP API. Built on the ngx-default Angular template with its public pages and SEO: Google sign-in, settings synced to the account, and the chat and projects from ai-ngx. Projects and sessions live on the agent, so its terminal and every app see the same ones. In settings you choose the agent and the model new sessions run on. The desktop app (Electron) is also a host: it installs agent CLIs from npm and runs them, and installs Ollama and downloads models, so one computer serves its agents to every device.
 
 | | |
 |---|---|
-| Kind | A web, phone and desktop app for an agent |
+| Kind | A web and desktop app for your agents |
 | Status | in progress |
 | Built with it | wawCode app, openUnity app |
-| Starts with | [`ai-client`](#ai-client), [`ai-ngx`](#ai-ngx) |
+| Starts with | [`ai-client`](#ai-client), [`ai-ngx`](#ai-ngx), [`ai-host`](#ai-host) |
 | Adds when needed | [`ai-api-schema`](#ai-api-schema) |
 | Your packages | `<agent>-app` |
 | Starter repository | https://github.com/IT-Kamianets/ai-constructor-app |
 | Page | https://ai.itkamianets.com/constructors/app |
-
-### Agent Server
-
-For a server that runs several command-line agents side by side, such as wawCode and openUnity. A web app on the ngx-default Angular template ships as static files with an nginx config, and GitHub Actions deploys both over SSH. Agents are installed over SSH with the ai-server command, kept running by systemd and balanced by nginx across their instances. There is no backend of its own: the web app talks to the agents' HTTP API.
-
-| | |
-|---|---|
-| Kind | Many agents on one Ubuntu server |
-| Status | in progress |
-| Built with it | wawServer |
-| Starts with | [`ai-client`](#ai-client), [`ai-ngx`](#ai-ngx) |
-| Adds when needed | - |
-| Your packages | `<name>-server` |
-| Starter repository | https://github.com/IT-Kamianets/ai-constructor-server |
-| Page | https://ai.itkamianets.com/constructors/server |
 
 ## Agents
 
@@ -229,7 +215,7 @@ The agent engine: model providers, tools, prompts, rules, skills, sessions, perm
 | npm | `@wawjs/ai-core` |
 | Status | in progress |
 | Depends on | [`ai-api-schema`](#ai-api-schema) |
-| Used by | [`ai-ollama`](#ai-ollama), [`ai-anthropic`](#ai-anthropic), [`ai-unity`](#ai-unity), [`ai-assetra`](#ai-assetra), [`ai-firebase`](#ai-firebase), [`ai-workspace`](#ai-workspace) |
+| Used by | [`ai-ollama`](#ai-ollama), [`ai-anthropic`](#ai-anthropic), [`ai-unity`](#ai-unity), [`ai-assetra`](#ai-assetra), [`ai-firebase`](#ai-firebase), [`ai-workspace`](#ai-workspace), [`ai-host`](#ai-host) |
 | Repository | https://github.com/IT-Kamianets/ai-core |
 | Page | https://ai.itkamianets.com/packages/ai-core |
 
@@ -299,7 +285,7 @@ Local models through Ollama: detect, install, configure, recommend, download, up
 | npm | `@wawjs/ai-ollama` |
 | Status | in progress |
 | Depends on | [`ai-core`](#ai-core) |
-| Used by | nothing in the framework |
+| Used by | [`ai-host`](#ai-host) |
 | Repository | https://github.com/IT-Kamianets/ai-ollama |
 | Page | https://ai.itkamianets.com/packages/ai-ollama |
 
@@ -636,7 +622,7 @@ A typed client for the agent HTTP API: every endpoint, streamed events and the c
 
 | Member | What it does |
 |---|---|
-| `AgentClient` | One agent: info, sessions, projects, sendMessage, approve and cancel. |
+| `AgentClient` | One agent: info, models, sessions, projects, sendMessage, approve and cancel. |
 | `applyEvent, fromSession` | Build the transcript from streamed events or a saved session. |
 | `AgentApiError, ContractError` | An error answer of the agent, or an answer that breaks the schema. |
 
@@ -676,7 +662,7 @@ Angular components for an agent: connect, projects with their sessions, and the 
 | Repository | https://github.com/IT-Kamianets/ai-ngx |
 | Page | https://ai.itkamianets.com/packages/ai-ngx |
 
-**Purpose.** The Agent App and Agent Server starters, and apps built from them, show the same screens. ai-ngx keeps those screens in one package. They show what the agent holds and send what the user does, with no logic the agent's terminal could not also do.
+**Purpose.** The Agent App starter and the apps built from it show the same screens. ai-ngx keeps those screens in one package. They show what the agent holds and send what the user does, with no logic the agent's terminal could not also do.
 
 **Usage.** Add provideAiAgent to the app config, guard the agent pages with aiConnectedGuard and place the components on your pages. They emit outputs and the app navigates.
 
@@ -717,3 +703,56 @@ npm install @wawjs/ai-ngx
 Requirements:
 
 - Angular 22 with @wawjs/ngx-ui and @wawjs/ngx-translate, as in ngx-default
+
+### ai-host
+
+The desktop app as an agent host: installs agent CLIs from npm and runs them, installs Ollama and downloads models.
+
+| | |
+|---|---|
+| npm | `@wawjs/ai-host` |
+| Status | in progress |
+| Depends on | [`ai-core`](#ai-core), [`ai-ollama`](#ai-ollama) |
+| Used by | nothing in the framework |
+| Repository | https://github.com/IT-Kamianets/ai-host |
+| Page | https://ai.itkamianets.com/packages/ai-host |
+
+**Purpose.** An agent app on the desktop can do what a server did: install agents from the catalog, run them on this computer with their own ports, tokens and settings, and give them local models. ai-host is that work, as a Capacitor plugin with an Electron implementation, so the app's web code calls it and the main process does it. All agent logic stays in the agents.
+
+**Usage.** Add it to the desktop app's dependencies; capacitor sync finds the plugin. In the web code, check hostAvailable() and call AiHost: install agents, start them and connect AgentClient with the url and token they return.
+
+**Includes:**
+
+- The AiHost plugin for the web app and its Electron implementation; Host for plain Node.js.
+
+**API:**
+
+| Member | What it does |
+|---|---|
+| `AiHost, hostAvailable` | The plugin and whether this is the desktop app. |
+| `catalog, install, start, stop, setEnv` | Agents on this computer. |
+| `ollama, installOllama, pullModel` | Ollama and its models, with pullProgress events. |
+
+**Example:**
+
+```ts
+import { AiHost, hostAvailable } from '@wawjs/ai-host';
+
+if (hostAvailable()) {
+  await AiHost.install({ name: 'waw-code' });
+  await AiHost.setEnv({ name: 'waw-code', set: { WAW_CODE_PROVIDER: 'ollama' } });
+  const agent = await AiHost.start({ name: 'waw-code' });
+  // agent.url and agent.token connect AgentClient
+}
+```
+
+**Install:**
+
+```text
+npm install @wawjs/ai-host
+```
+
+Requirements:
+
+- An app on @capawesome/capacitor-electron (the Agent App starter's desktop build)
+- npm from Node.js 24 on the computer, to install agents

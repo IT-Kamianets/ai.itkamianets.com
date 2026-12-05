@@ -86,7 +86,7 @@ export interface CatalogAgent {
 	applications: { name: string; text: string; url: string; constructorSlug: string }[];
 	features: string[];
 	roadmap: string[];
-	/** How ai-server installs it; such agents are listed in /agents.json. */
+	/** How the desktop host (@wawjs/ai-host) installs it; such agents are listed in /agents.json. */
 	server?: { package: string; port: number; envPrefix?: string; env?: string[] };
 }
 

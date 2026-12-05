@@ -592,7 +592,7 @@
 		"api": [
 			{
 				"name": "AgentClient",
-				"text": "One agent: info, sessions, projects, sendMessage, approve and cancel."
+				"text": "One agent: info, models, sessions, projects, sendMessage, approve and cancel."
 			},
 			{
 				"name": "applyEvent, fromSession",
@@ -611,7 +611,7 @@
 		"group": "Clients",
 		"status": "in-progress",
 		"summary": "Angular components for an agent: connect, projects with their sessions, and the chat with tool calls and approvals.",
-		"purpose": "The Agent App and Agent Server starters, and apps built from them, show the same screens. ai-ngx keeps those screens in one package. They show what the agent holds and send what the user does, with no logic the agent's terminal could not also do.",
+		"purpose": "The Agent App starter and the apps built from it show the same screens. ai-ngx keeps those screens in one package. They show what the agent holds and send what the user does, with no logic the agent's terminal could not also do.",
 		"dependencies": [
 			"ai-client"
 		],
@@ -636,8 +636,8 @@
 			"The Agent App starter uses all three components."
 		],
 		"roadmap": [
-			"Settings of the agent: model and provider",
-			"Components the Agent Server needs: installed agents and the catalog"
+			"Several agents connected at once",
+			"Screens for the desktop host: installed agents and models"
 		],
 		"related": [
 			"ai-client",
@@ -663,5 +663,63 @@
 			}
 		],
 		"example": "import { AiChatComponent, AiAgentStore } from '@wawjs/ai-ngx';\n\n@Component({\n  imports: [AiChatComponent],\n  template: `<ai-chat [client]=\"store.client()!\" [sessionId]=\"id()\" />`,\n})\nexport class SessionPage {\n  protected readonly store = inject(AiAgentStore);\n  readonly id = input.required<string>();\n}"
+	},
+	{
+		"slug": "ai-host",
+		"name": "ai-host",
+		"group": "Clients",
+		"status": "in-progress",
+		"summary": "The desktop app as an agent host: installs agent CLIs from npm and runs them, installs Ollama and downloads models.",
+		"purpose": "An agent app on the desktop can do what a server did: install agents from the catalog, run them on this computer with their own ports, tokens and settings, and give them local models. ai-host is that work, as a Capacitor plugin with an Electron implementation, so the app's web code calls it and the main process does it. All agent logic stays in the agents.",
+		"dependencies": [
+			"ai-core",
+			"ai-ollama"
+		],
+		"version": "",
+		"license": "MIT",
+		"packageId": "@wawjs/ai-host",
+		"install": "npm install @wawjs/ai-host @capacitor/core",
+		"requirements": [
+			"An app on @capawesome/capacitor-electron (the Agent App starter's desktop build)",
+			"npm from Node.js 24 on the computer, to install agents"
+		],
+		"usage": "Add it to the desktop app's dependencies; capacitor sync finds the plugin. In the web code, check hostAvailable() and call AiHost: install agents, start them and connect AgentClient with the url and token they return.",
+		"current": [
+			"The AiHost plugin for the web app and its Electron implementation; Host for plain Node.js."
+		],
+		"features": [
+			"Installs catalog agents or any agent CLI from npm, updates and removes them.",
+			"Runs each agent with the CLI starter's flags on 127.0.0.1, started with the app.",
+			"Provider, model and API keys per agent; values never come back to the app.",
+			"Installs Ollama, recommends models that fit the computer and downloads them with progress."
+		],
+		"examples": [
+			"The Agent App starter's desktop app, and the wawCode app."
+		],
+		"roadmap": [
+			"Agents reachable from other devices, after the security questions are answered",
+			"Signed installers of Node.js when it is missing"
+		],
+		"related": [
+			"ai-ollama",
+			"ai-client",
+			"ai-ngx"
+		],
+		"optional": [],
+		"api": [
+			{
+				"name": "AiHost, hostAvailable",
+				"text": "The plugin and whether this is the desktop app."
+			},
+			{
+				"name": "catalog, install, start, stop, setEnv",
+				"text": "Agents on this computer."
+			},
+			{
+				"name": "ollama, installOllama, pullModel",
+				"text": "Ollama and its models, with pullProgress events."
+			}
+		],
+		"example": "import { AiHost, hostAvailable } from '@wawjs/ai-host';\n\nif (hostAvailable()) {\n  await AiHost.install({ name: 'waw-code' });\n  await AiHost.setEnv({ name: 'waw-code', set: { WAW_CODE_PROVIDER: 'ollama' } });\n  const agent = await AiHost.start({ name: 'waw-code' });\n  // agent.url and agent.token connect AgentClient\n}"
 	}
 ]

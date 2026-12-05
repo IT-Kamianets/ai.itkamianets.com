@@ -1,5 +1,5 @@
-// Writes src/assets/agents.json, served at https://ai.itkamianets.com/agents.json: the agents a server
-// can install with `sudo ai-server add <name>`, and the list the Agent Server web app shows.
+// Writes src/assets/agents.json, served at https://ai.itkamianets.com/agents.json: the agents the
+// desktop app can install and run (@wawjs/ai-host).
 // Generated from src/data/catalog/agents.json (agents with a "server" entry); edit that, not the output.
 //
 // Usage: node tools/catalog/generate-agents-json.mjs
@@ -25,4 +25,4 @@ const installable = agents
 
 const out = { schemaVersion: 1, agents: installable };
 await writeFile(path.join(rootDir, 'src/assets/agents.json'), `${JSON.stringify(out, null, '\t')}\n`);
-console.log(`agents.json: ${installable.length} agent${installable.length === 1 ? '' : 's'} for ai-server`);
+console.log(`agents.json: ${installable.length} agent${installable.length === 1 ? '' : 's'} for the desktop host`);

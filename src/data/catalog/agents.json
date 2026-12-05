@@ -78,7 +78,7 @@
 			"Asks before every change and command; never commits, pushes or publishes unless asked.",
 			"Claude by default, or a local coding model through Ollama.",
 			"A web app that drives it from the browser, with projects saved to your Google account.",
-			"Runs on a server: sudo ai-server add waw-code (Agent Server constructor)"
+			"Installs from the desktop app of the wawCode app, which runs it on your computer"
 		],
 		"roadmap": [
 			"Try it on real tasks and add rules for what it gets wrong",
