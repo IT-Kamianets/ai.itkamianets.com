@@ -588,5 +588,6 @@
 	"**Constructors** (3): the CLI Agent starter repository, `ai-constructor-cli`, the Agent App starter repository, `ai-constructor-app`, and the Agent Server starter repository, `ai-constructor-server`.": "**Конструктори** (3): стартовий репозиторій CLI-агента, `ai-constructor-cli`, стартовий репозиторій застосунку агента, `ai-constructor-app`, і стартовий репозиторій сервера агентів, `ai-constructor-server`.",
 	"**Clients** (2): `ai-client`, a typed client for the HTTP API, and `ai-ngx`, Angular components for the chat and projects.": "**Клієнти** (2): `ai-client`, типізований клієнт для HTTP API, і `ai-ngx`, Angular-компоненти для чату і проєктів.",
 	"Clients": "Клієнти",
-	"Runs on a server: sudo ai-server add waw-code (Agent Server constructor)": "Працює на сервері: sudo ai-server add waw-code (конструктор сервера агентів)"
+	"Runs on a server: sudo ai-server add waw-code (Agent Server constructor)": "Працює на сервері: sudo ai-server add waw-code (конструктор сервера агентів)",
+	"Development": "Розробка"
 }
