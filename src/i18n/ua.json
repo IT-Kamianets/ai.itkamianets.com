@@ -400,7 +400,6 @@
 	"Projects that group the agent's sessions": "Проєкти, що групують сесії агента",
 	"the Angular app: its screens and the connection to the agent": "застосунок Angular: його екрани та підключення до агента",
 	"the pages: sign-in, connect, projects, session, profile and settings": "сторінки: вхід, підключення, проєкти, сесія, профіль і налаштування",
-	"a scripted agent for development without a model": "скриптований агент для розробки без моделі",
 	"Angular, the @wawjs packages and Firebase, and the scripts to run, build and test": "Angular, пакети @wawjs і Firebase та скрипти запуску, збирання й тестів",
 	"Clone the starter repository under your app's name and follow its AGENTS.md.": "Склонуйте стартовий репозиторій під назвою вашого застосунку і дотримуйтесь його AGENTS.md.",
 	"Point it at your agent's HTTP API.": "Вкажіть адресу HTTP API вашого агента.",
@@ -589,5 +588,6 @@
 	"**Clients** (2): `ai-client`, a typed client for the HTTP API, and `ai-ngx`, Angular components for the chat and projects.": "**Клієнти** (2): `ai-client`, типізований клієнт для HTTP API, і `ai-ngx`, Angular-компоненти для чату і проєктів.",
 	"Clients": "Клієнти",
 	"Runs on a server: sudo ai-server add waw-code (Agent Server constructor)": "Працює на сервері: sudo ai-server add waw-code (конструктор сервера агентів)",
-	"Development": "Розробка"
+	"Development": "Розробка",
+	"a real ai-core agent with a scripted model, for development without a key": "справжній агент на ai-core зі скриптованою моделлю, для розробки без ключа"
 }

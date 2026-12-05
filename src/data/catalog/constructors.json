@@ -110,8 +110,8 @@
 				"text": "the pages: landing, sign-in, connect, projects, session, profile and settings"
 			},
 			{
-				"path": "scripts/mock-agent.mjs",
-				"text": "a scripted agent for development without a model"
+				"path": "scripts/dev-agent.mjs",
+				"text": "a real ai-core agent with a scripted model, for development without a key"
 			},
 			{
 				"path": "package.json",
