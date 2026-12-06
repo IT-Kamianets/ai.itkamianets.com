@@ -669,8 +669,8 @@
 		"name": "ai-host",
 		"group": "Clients",
 		"status": "in-progress",
-		"summary": "The desktop app as an agent host: installs agent CLIs from npm and runs them, installs Ollama and downloads models.",
-		"purpose": "An agent app on the desktop can do what a server did: install agents from the catalog, run them on this computer with their own ports, tokens and settings, and give them local models. ai-host is that work, as a Capacitor plugin with an Electron implementation, so the app's web code calls it and the main process does it. All agent logic stays in the agents.",
+		"summary": "The agent host: installs agent CLIs from npm and runs them, in the desktop app or on a server, where the web app also connects the domain with its HTTPS certificate.",
+		"purpose": "An agent app can install agents from the catalog and run them with their own ports, tokens and settings: on the desktop as a Capacitor plugin with an Electron implementation (with Ollama and local models), and on an Ubuntu server, where one script installs nginx and the ai-host service and the web app manages agents and the domain. All agent logic stays in the agents.",
 		"dependencies": [
 			"ai-core",
 			"ai-ollama"
@@ -680,24 +680,26 @@
 		"packageId": "@wawjs/ai-host",
 		"install": "npm install @wawjs/ai-host @capacitor/core",
 		"requirements": [
-			"An app on @capawesome/capacitor-electron (the Agent App starter's desktop build)",
-			"npm from Node.js 24 on the computer, to install agents"
+			"Desktop: an app on @capawesome/capacitor-electron (the Agent App starter's desktop build) and npm from Node.js 24 on the computer",
+			"Server: Ubuntu 24.04 with root access; setup.sh installs the rest"
 		],
-		"usage": "Add it to the desktop app's dependencies; capacitor sync finds the plugin. In the web code, check hostAvailable() and call AiHost: install agents, start them and connect AgentClient with the url and token they return.",
+		"usage": "Desktop: add it to the app's dependencies; capacitor sync finds the plugin, and the web code calls AiHost when hostAvailable() is true. Server: run server/setup.sh, open /computer on the server IP, sign in with the host key, install agents and connect the domain; the web code uses detectServerHost() and HostServerClient.",
 		"current": [
-			"The AiHost plugin for the web app and its Electron implementation; Host for plain Node.js."
+			"0.2.0: the server host (ai-host serve behind nginx, setup.sh, host key, agents at /agents/<name>, the domain with its Let's Encrypt certificate) and HostServerClient for the web app.",
+			"The AiHost plugin and its Electron implementation; Host for plain Node.js."
 		],
 		"features": [
 			"Installs catalog agents or any agent CLI from npm, updates and removes them.",
-			"Runs each agent with the CLI starter's flags on 127.0.0.1, started with the app.",
+			"Runs each agent with the CLI starter's flags on 127.0.0.1, started with the app or the server.",
 			"Provider, model and API keys per agent; values never come back to the app.",
-			"Installs Ollama, recommends models that fit the computer and downloads them with progress."
+			"On a server: nginx serves the web app on the IP, and the web app connects the domain; the server checks it and gets the HTTPS certificate.",
+			"Desktop: installs Ollama, recommends models that fit the computer and downloads them with progress."
 		],
 		"examples": [
-			"The Agent App starter's desktop app, and the wawCode app."
+			"The Agent App starter's desktop app and web app, and the wawCode app (desktop and server)."
 		],
 		"roadmap": [
-			"Agents reachable from other devices, after the security questions are answered",
+			"Agents of a server host used from the desktop app",
 			"Signed installers of Node.js when it is missing"
 		],
 		"related": [
