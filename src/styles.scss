@@ -43,14 +43,9 @@ body {
   max-width: var(--measure);
 }
 
-/* Decorative artwork follows the persisted theme before Angular hydrates. */
 .framework-art {
   aspect-ratio: 4 / 3;
-  background: var(--card) url('/framework-hero-dark.webp') center / cover no-repeat;
-}
-
-html[data-mode='light'] .framework-art {
-  background-image: url('/framework-hero-light.webp');
+  background: var(--card) url('/agent-assembly.webp') center / 90% auto no-repeat;
 }
 
 .skip-link {
