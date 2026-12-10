@@ -1,4 +1,4 @@
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { access, mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -42,7 +42,7 @@ await Promise.all(
 		await writeFile(path.join(outputDir, '.nojekyll'), '');
 		await writeFile(path.join(outputDir, 'sitemap.xml'), buildSitemap(routes, siteUrl, lastmod));
 		await writeFile(path.join(outputDir, 'robots.txt'), buildRobots(siteUrl));
-		await Promise.all(staticRoutes.map((route) => syncOgUrl(outputDir, route, siteUrl)));
+		await Promise.all(staticRoutes.map((route) => syncSocialMetadata(outputDir, route, siteUrl)));
 	}),
 );
 
@@ -63,23 +63,42 @@ ${urls}
 `;
 }
 
-/** The shared index.html seeds og:url with the home page; point each prerendered page at its own URL. */
-async function syncOgUrl(outputDir, route, siteUrl) {
-	if (route === '/') {
-		return;
-	}
-
+/** Keep all share-image tags consistent with the route metadata produced by Angular. */
+async function syncSocialMetadata(outputDir, route, siteUrl) {
 	const file = path.join(outputDir, route, 'index.html');
 	const html = await readFile(file, 'utf8');
-	const url = escapeXml(toAbsoluteUrl(siteUrl, route));
-	const updated = html.replace(
-		/(<meta\s+property="og:url"\s+content=")[^"]*(")/,
-		(_, start, end) => `${start}${url}${end}`,
+	const image = pageSeo[route]?.image ?? company.defaultSeo?.image ?? company.image;
+	const imageUrl = new URL(image, siteUrl);
+	if (imageUrl.origin === new URL(siteUrl).origin) {
+		await access(path.join(outputDir, decodeURIComponent(imageUrl.pathname)));
+	}
+	const encodedImage = escapeXml(imageUrl.href);
+	const title = html.match(/<meta\s+property="og:title"\s+content="([^"]+)"/)?.[1];
+	const alt = title ?? escapeXml(company.name);
+	const tags = [
+		['itemprop', 'image', encodedImage],
+		['property', 'og:url', escapeXml(toAbsoluteUrl(siteUrl, route))],
+		['property', 'og:image', encodedImage],
+		['property', 'og:image:width', '1200'],
+		['property', 'og:image:height', '630'],
+		['property', 'og:image:alt', alt],
+		['name', 'twitter:image', encodedImage],
+		['name', 'twitter:image:src', encodedImage],
+		['name', 'twitter:image:alt', alt],
+	];
+	const updated = tags.reduce(
+		(markup, [attribute, name, value]) => setMeta(markup, attribute, name, value),
+		html,
 	);
-
 	if (updated !== html) {
 		await writeFile(file, updated);
 	}
+}
+
+function setMeta(html, attribute, name, value) {
+	const tag = `<meta ${attribute}="${name}" content="${value}">`;
+	const matcher = new RegExp(`<meta\\s+${attribute}="${name}"\\s+content="[^"]*"\\s*/?>`);
+	return matcher.test(html) ? html.replace(matcher, () => tag) : html.replace('</head>', `  ${tag}\n</head>`);
 }
 
 function buildRobots(siteUrl) {

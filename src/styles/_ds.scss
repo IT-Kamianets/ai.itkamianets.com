@@ -32,6 +32,11 @@
   text-wrap: balance;
 }
 
+.ds #framework-title {
+  font-size: clamp(2rem, 5vw, 4.25rem);
+  overflow-wrap: anywhere;
+}
+
 .ds .ds-page-title {
   font-size: clamp(2rem, 4.5vw, 3rem);
   font-weight: 600;

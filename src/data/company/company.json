@@ -3,7 +3,7 @@
 	"name": "IT Kamianets AI Framework",
 	"title": "IT Kamianets AI Framework: фреймворк для створення AI-агентів",
 	"description": "Фреймворк для створення AI-агентів з багаторазових пакетів: рушій агента, провайдери моделей, інтеграції інструментів і конструктори.",
-	"image": "https://ai.itkamianets.com/framework-social.jpg",
+	"image": "https://ai.itkamianets.com/seo/pages/home.jpg",
 	"siteUrl": "https://ai.itkamianets.com",
 	"lang": "uk",
 	"locale": "uk_UA",
@@ -22,84 +22,121 @@
 			"IT Kamianets"
 		],
 		"author": "IT Kamianets",
-		"image": "https://ai.itkamianets.com/framework-social.jpg"
+		"image": "https://ai.itkamianets.com/seo/pages/home.jpg"
 	},
 	"pageSeo": {
 		"/packages": {
 			"title": "Пакети",
-			"description": "Каталог пакетів фреймворку ai-*: рушій агента ai-core, провайдер локальних моделей ai-ollama, інструменти для Unity, Assetra і Firebase та схема HTTP API."
+			"description": "Каталог пакетів фреймворку ai-*: рушій агента ai-core, провайдер локальних моделей ai-ollama, інструменти для Unity, Assetra і Firebase та схема HTTP API.",
+			"image": "https://ai.itkamianets.com/seo/pages/packages.jpg"
 		},
 		"/constructors": {
 			"title": "Конструктори",
-			"description": "Стартові репозиторії для AI-агентів: CLI-агент на Node.js і застосунок агента для вебу, телефонів і десктопу."
+			"description": "Стартові репозиторії для AI-агентів: CLI-агент на Node.js і застосунок агента для вебу, телефонів і десктопу.",
+			"image": "https://ai.itkamianets.com/seo/pages/constructors.jpg"
 		},
 		"/agents": {
 			"title": "Агенти",
-			"description": "AI-агенти, створені на IT Kamianets AI Framework, і застосунки, що ними керують. Перший агент openUnity для Unity Editor."
+			"description": "AI-агенти, створені на IT Kamianets AI Framework, і застосунки, що ними керують. Перший агент openUnity для Unity Editor.",
+			"image": "https://ai.itkamianets.com/seo/pages/agents.jpg"
 		},
 		"/docs": {
 			"title": "Документація",
-			"description": "Документація IT Kamianets AI Framework: огляд, створення агента, встановлення, архітектура, безпека та приклади."
+			"description": "Документація IT Kamianets AI Framework: огляд, створення агента, встановлення, архітектура, безпека та приклади.",
+			"image": "https://ai.itkamianets.com/seo/pages/docs.jpg"
 		},
 		"/docs/build-an-agent": {
 			"title": "Створити агента",
-			"description": "Як створити AI-агента на IT Kamianets AI Framework: склонуйте стартовий репозиторій, виберіть провайдера та інструменти, додайте промпти, правила і навички."
+			"description": "Як створити AI-агента на IT Kamianets AI Framework: склонуйте стартовий репозиторій, виберіть провайдера та інструменти, додайте промпти, правила і навички.",
+			"image": "https://ai.itkamianets.com/seo/pages/docs--build-an-agent.jpg"
 		},
 		"/docs/installation": {
 			"title": "Встановлення",
-			"description": "Що потрібно для AI-агента: Node.js 24, Ollama для локальних моделей, Unity Editor, і назви всіх пакетів у npm."
+			"description": "Що потрібно для AI-агента: Node.js 24, Ollama для локальних моделей, Unity Editor, і назви всіх пакетів у npm.",
+			"image": "https://ai.itkamianets.com/seo/pages/docs--installation.jpg"
 		},
 		"/docs/architecture": {
 			"title": "Архітектура",
-			"description": "Шари IT Kamianets AI Framework, що всередині ai-core, як виконується запит, MCP-клієнт і HTTP API для застосунків."
+			"description": "Шари IT Kamianets AI Framework, що всередині ai-core, як виконується запит, MCP-клієнт і HTTP API для застосунків.",
+			"image": "https://ai.itkamianets.com/seo/pages/docs--architecture.jpg"
 		},
 		"/docs/security": {
 			"title": "Безпека",
-			"description": "Принципи безпеки AI-агентів на IT Kamianets AI Framework: робота на хості агента, дозволи інструментів, секрети та відкриті питання."
+			"description": "Принципи безпеки AI-агентів на IT Kamianets AI Framework: робота на хості агента, дозволи інструментів, секрети та відкриті питання.",
+			"image": "https://ai.itkamianets.com/seo/pages/docs--security.jpg"
 		},
 		"/docs/examples": {
 			"title": "Приклади",
-			"description": "Як виглядає робота з агентом на IT Kamianets AI Framework: перший запуск openUnity і сесія в терміналі."
+			"description": "Як виглядає робота з агентом на IT Kamianets AI Framework: перший запуск openUnity і сесія в терміналі.",
+			"image": "https://ai.itkamianets.com/seo/pages/docs--examples.jpg"
 		},
 		"/packages/ai-api-schema": {
 			"title": "ai-api-schema",
-			"description": "Контракт між агентом і застосунками: HTTP-ендпоінти, потокові події, сесії та виклики інструментів як JSON Schema."
+			"description": "Контракт між агентом і застосунками: HTTP-ендпоінти, потокові події, сесії та виклики інструментів як JSON Schema.",
+			"image": "https://ai.itkamianets.com/seo/pages/packages--ai-api-schema.jpg"
 		},
 		"/packages/ai-core": {
 			"title": "ai-core",
-			"description": "Рушій агента: провайдери моделей, інструменти, промпти, правила, навички, сесії, дозволи та HTTP API з потоковою передачею."
+			"description": "Рушій агента: провайдери моделей, інструменти, промпти, правила, навички, сесії, дозволи та HTTP API з потоковою передачею.",
+			"image": "https://ai.itkamianets.com/seo/pages/packages--ai-core.jpg"
 		},
 		"/packages/ai-ollama": {
 			"title": "ai-ollama",
-			"description": "Локальні моделі через Ollama: знайти, встановити, порадити, завантажити, оновити, видалити і запустити модель."
+			"description": "Локальні моделі через Ollama: знайти, встановити, порадити, завантажити, оновити, видалити і запустити модель.",
+			"image": "https://ai.itkamianets.com/seo/pages/packages--ai-ollama.jpg"
 		},
 		"/packages/ai-unity": {
 			"title": "ai-unity",
-			"description": "Інструменти Unity Editor для AI-агента: огляд сцен, створення, переміщення, обертання, масштабування й видалення об'єктів і матеріали."
+			"description": "Інструменти Unity Editor для AI-агента: огляд сцен, створення, переміщення, обертання, масштабування й видалення об'єктів і матеріали.",
+			"image": "https://ai.itkamianets.com/seo/pages/packages--ai-unity.jpg"
 		},
 		"/packages/ai-assetra": {
 			"title": "ai-assetra",
-			"description": "Інструменти Assetra для AI-агента: пошук, завантаження, публікація й керування 3D-моделями у спільній бібліотеці."
+			"description": "Інструменти Assetra для AI-агента: пошук, завантаження, публікація й керування 3D-моделями у спільній бібліотеці.",
+			"image": "https://ai.itkamianets.com/seo/pages/packages--ai-assetra.jpg"
 		},
 		"/packages/ai-firebase": {
 			"title": "ai-firebase",
-			"description": "Інструменти Firebase для AI-агента: Authentication, Firestore, Realtime Database і Cloud Storage."
+			"description": "Інструменти Firebase для AI-агента: Authentication, Firestore, Realtime Database і Cloud Storage.",
+			"image": "https://ai.itkamianets.com/seo/pages/packages--ai-firebase.jpg"
 		},
 		"/constructors/cli": {
 			"title": "CLI-агент",
-			"description": "Конструктор CLI-агента: стартовий репозиторій ai-constructor-cli для агентів, яких запускають як команду в терміналі."
+			"description": "Конструктор CLI-агента: стартовий репозиторій ai-constructor-cli для агентів, яких запускають як команду в терміналі.",
+			"image": "https://ai.itkamianets.com/seo/pages/constructors--cli.jpg"
 		},
 		"/constructors/app": {
 			"title": "Застосунок агента",
-			"description": "Конструктор застосунку агента: стартовий репозиторій ai-constructor-app для вебу, Android, iOS і десктопу, що керує агентом через HTTP API."
+			"description": "Конструктор застосунку агента: стартовий репозиторій ai-constructor-app для вебу, Android, iOS і десктопу, що керує агентом через HTTP API.",
+			"image": "https://ai.itkamianets.com/seo/pages/constructors--app.jpg"
 		},
 		"/agents/open-unity": {
 			"title": "openUnity",
-			"description": "openUnity, AI-агент для Unity Editor: створює та редагує сцени за звичайним текстом з локальною моделлю через Ollama."
+			"description": "openUnity, AI-агент для Unity Editor: створює та редагує сцени за звичайним текстом з локальною моделлю через Ollama.",
+			"image": "https://ai.itkamianets.com/seo/pages/agents--open-unity.jpg"
 		},
 		"/development": {
 			"title": "Відкрита розробка",
-			"description": "Дорожні карти, пакети та тижневий план розробки IT Kamianets AI Framework: голосуйте, коментуйте та пропонуйте свої ідеї."
+			"description": "Дорожні карти, пакети та тижневий план розробки IT Kamianets AI Framework: голосуйте, коментуйте та пропонуйте свої ідеї.",
+			"image": "https://ai.itkamianets.com/seo/pages/development.jpg"
+		},
+		"/agents/waw-code": {
+			"image": "https://ai.itkamianets.com/seo/pages/agents--waw-code.jpg"
+		},
+		"/packages/ai-anthropic": {
+			"image": "https://ai.itkamianets.com/seo/pages/packages--ai-anthropic.jpg"
+		},
+		"/packages/ai-client": {
+			"image": "https://ai.itkamianets.com/seo/pages/packages--ai-client.jpg"
+		},
+		"/packages/ai-host": {
+			"image": "https://ai.itkamianets.com/seo/pages/packages--ai-host.jpg"
+		},
+		"/packages/ai-ngx": {
+			"image": "https://ai.itkamianets.com/seo/pages/packages--ai-ngx.jpg"
+		},
+		"/packages/ai-workspace": {
+			"image": "https://ai.itkamianets.com/seo/pages/packages--ai-workspace.jpg"
 		}
 	},
 	"structuredData": {
