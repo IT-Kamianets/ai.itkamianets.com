@@ -61,7 +61,7 @@
 			{
 				"name": "waw-code-cli",
 				"url": "https://github.com/WebArtWork/waw-code-cli",
-				"text": "The waw-code command: rules from the team's conventions, one skill per framework, Claude by default and local models through Ollama."
+				"text": "The waw-code command: rules from the team's conventions, one skill per framework, local models through Ollama, waw LLM Qwen and Phi first."
 			}
 		],
 		"applications": [
@@ -76,7 +76,7 @@
 			"Reads, searches and edits code and runs builds and tests in one folder.",
 			"Knows each framework's layout, rules and checks through its skills.",
 			"Asks before every change and command; never commits, pushes or publishes unless asked.",
-			"Claude by default, or a local coding model through Ollama.",
+			"Local models through Ollama, our waw LLM Qwen and Phi first; no API key.",
 			"A web app that drives it from the browser, with projects saved to your Google account.",
 			"Installs from the desktop app of the wawCode app, which runs it on your computer"
 		],
@@ -89,10 +89,7 @@
 		"server": {
 			"package": "@wawjs/waw-code",
 			"port": 53012,
-			"envPrefix": "WAW_CODE",
-			"env": [
-				"ANTHROPIC_API_KEY"
-			]
+			"envPrefix": "WAW_CODE"
 		}
 	}
 ]
