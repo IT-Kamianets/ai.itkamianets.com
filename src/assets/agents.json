@@ -7,10 +7,7 @@
 			"package": "@wawjs/waw-code",
 			"port": 53012,
 			"description": "A coding agent for the Web Art Work frameworks",
-			"envPrefix": "WAW_CODE",
-			"env": [
-				"ANTHROPIC_API_KEY"
-			]
+			"envPrefix": "WAW_CODE"
 		}
 	]
 }
